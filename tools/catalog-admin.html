@@ -8,7 +8,8 @@ input,button,select{font:inherit;padding:9px;border:1px solid #b4cabc;border-rad
 </style>
 <h1>Alvokor · 中文产品管理</h1>
 <section>选择仓库中的 src/data/enviko-products-91.json，或导入新产品 JSON 数组。仅在本机处理，关闭前请导出草稿。修改后需审核、构建和发布。<p>
-<input id="file" type="file" accept=".json"><button id="exportBtn">导出完整目录</button> <button id="template">下载新品模板</button></p>
+<input id="file" type="file" accept=".json,.csv"><button id="exportBtn">导出完整目录</button> <button id="template">下载 JSON 模板</button> <button id="csv">下载 100 行 CSV 模板</button>
+<p>先载入完整 JSON 目录，再导入 UTF-8 CSV。编号可调整，未使用的行请整行删除。CAS 列请设置为文本，避免被表格软件转为日期。网址标识须唯一。保留原表头，必填编号、英文产品名、网址标识、分类、等级和应用。多个文件或认证可用分号分隔。</p></p>
 <output id="note" aria-live="polite">等待载入</output></section>
 <main><section><input id="query" placeholder="输入名称、CAS 或编号"><select id="list" size="16" aria-label="产品"></select></section>
 <section><fieldset id="editor"></fieldset><p><button id="save">保存当前修改</button> <button id="add">新增产品</button></p></section></main>
@@ -37,12 +38,68 @@ function validate(p){
  if(!p||!Number.isSafeInteger(p.id)||p.id<1||!Array.isArray(p.certificates)||!p.certificates.every(v=>typeof v==='string')||
  Object.keys(fields).some(k=>!['id','certificates'].includes(k)&&typeof p[k]!=='string')||!p.name.trim()||!p.group.trim()||!p.grade.trim()||!['cosmetic','food','pharmaceutical'].includes(p.app_scenario)||!/^[\p{L}0-9_-]+$/u.test(p.slug))throw Error('请核对编号、名称、分类、等级、网址和应用字段，缺少的信息请保留空字符串。')
 }
+const reserved=new Set(['ultiglow','ultiwell','cosmetics','agriculture','food-nutrition','pharmaceuticals']);
+const slugKey=s=>s.normalize('NFC').toLowerCase();
+function parseCSV(text){
+ const records=[];
+ let row=[],value='',quoted=false,closed=false;
+ const source=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+ for(let i=0;i<source.length;i++){
+  const ch=source[i];
+  if(quoted){
+   if(ch!=='"')value+=ch;
+   else if(source[i+1]==='"'){value+='"';i++}
+   else {quoted=false;closed=true}
+  }else if(ch===','||ch==='\n'){
+   row.push(value.trim());value='';closed=false;
+   if(ch==='\n'){if(row.some(Boolean))records.push(row);row=[]}
+  }else if(ch==='"'&&!value&&!closed)quoted=true;
+  else if(closed||ch==='"')throw Error('CSV 引号格式不正确，请检查第 '+(records.length+1)+' 条记录');
+  else value+=ch;
+ }
+ if(quoted)throw Error('CSV 引号未闭合');
+ const header=records.shift()||[];
+ const keys=header.map(k=>Object.keys(fields).find(f=>k===f||k===fields[f]));
+ if(keys.length!==Object.keys(fields).length||keys.includes(undefined)||new Set(keys).size!==keys.length)
+   throw Error('请使用下载模板中的完整表头，不能重名');
+ return records.map((cells,i)=>{
+  if(cells.length!==keys.length)throw Error('第 '+(i+1)+' 条新品列数不匹配');
+  const p=Object.fromEntries(keys.map((k,j)=>[k,cells[j]]));
+  if(!/^\d+$/.test(p.id))throw Error('第 '+(i+1)+' 条新品编号须为整数');
+  p.id=Number(p.id);
+  p.certificates=p.certificates.split(/[,，;；]/).map(x=>x.trim()).filter(Boolean);
+  return p;
+ });
+}
+el('csv').onclick=()=>{
+ const first=Math.max(112,...rows.map(p=>p.id))+1;
+ const lines=[Object.values(fields).join(','),...Array.from({length:100},(_,i)=>[first+i,...Array(Object.keys(fields).length-1).fill('')].join(','))];
+ download('\uFEFF'+lines.join('\r\n'),'Alvokor-100.csv');
+};
+function checkBatch(batch,baseline){
+ const ids=new Set(rows.map(p=>p.id)), slugs=new Set(rows.map(p=>slugKey(p.slug)));
+ const errors=[];
+ batch.forEach((p,i)=>{
+   try{
+    validate(p);
+    const key=slugKey(p.slug);
+    if(ids.has(p.id))throw Error('已有编号 '+p.id);
+    if(reserved.has(key)||(!baseline&&slugs.has(key)))throw Error('网址冲突 '+p.slug);
+    ids.add(p.id);slugs.add(key);
+   }catch(e){errors.push('第 '+(i+1)+' 条 '+e.message)}
+ });
+ if(errors.length)throw Error(errors.length+' 条异常，整批未写入。'+errors.slice(0,8).join('。'));
+}
 el('file').onchange=async e=>{
  try{
- const data=JSON.parse(await e.target.files[0].text()),batch=Array.isArray(data)?data:data.products;
- if(!Array.isArray(batch)||!batch.length)throw Error('格式不正确');
- const ids=new Set(rows.map(p=>p.id)),slugs=new Set(rows.map(p=>p.slug));
- for(const p of batch){validate(p);if(ids.has(p.id)||((rows.length||Array.isArray(data))&&slugs.has(p.slug)))throw Error('编号或网址重复，请核对 '+p.id);ids.add(p.id);slugs.add(p.slug)}
+ const file=e.target.files[0];
+ if(!file)return;
+ const csv=/[.]csv$/i.test(file.name);
+ if(csv&&!rows.length)throw Error('请先载入完整 JSON 目录，再追加新品');
+ const text=await file.text();
+ const data=csv?parseCSV(text):JSON.parse(text),batch=Array.isArray(data)?data:data.products;
+ if(!Array.isArray(batch)||!batch.length)throw Error('没有有效产品记录');
+ checkBatch(batch,!rows.length&&!Array.isArray(data));
  if(!rows.length&&!Array.isArray(data))base=data;
  rows=rows.concat(batch);render();report('已载入 '+batch.length+' 条')
  }catch(err){report('未导入。'+err.message)}finally{e.target.value=''}
@@ -51,13 +108,13 @@ el('save').onclick=()=>{
  try{
  const p={...rows[selected]};for(const k in fields)p[k]=el('field_'+k).value.trim();
  p.id=Number(p.id);p.certificates=p.certificates.split(/[,，]/).map(s=>s.trim()).filter(Boolean);validate(p);
- if(selected<0&&rows.some(x=>x.id===p.id||x.slug===p.slug))throw Error('编号或网址重复');
+ if(selected<0)checkBatch([p],false);
  const i=selected<0?rows.length:selected;rows[i]=p;el('query').value='';render();el('list').value=String(i);edit(i);report('已保存到本页，请导出')
  }catch(err){report(err.message)}
 };
 el('add').onclick=()=>{el('list').selectedIndex=-1;edit(-1)};
 el('query').oninput=render;el('list').onchange=()=>edit(Number(el('list').value));
-function download(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function download(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:typeof data==='string'?'text/csv;charset=utf-8':'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 el('exportBtn').onclick=()=>{if(rows.length)download({...base,products:rows,total:rows.length},'catalog-draft.json')};
 el('template').onclick=()=>download([{...Object.fromEntries(Object.keys(fields).map(k=>[k,''])),id:Math.max(112,...rows.map(p=>p.id))+1,certificates:[]}],'new-products.json');
 </script></html>
