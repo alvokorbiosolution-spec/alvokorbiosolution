@@ -1,3 +1,5 @@
+import {labels,alternatePaths} from '@/data/markets';
+import MarketLinks from '@/components/MarketLinks';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import catalog from '@/data/enviko-products-91.json';
@@ -15,22 +17,23 @@ export async function generateMetadata({params}:Props){
  const {market}=await params;
  if(!Object.hasOwn(languages,market)) notFound();
  return {title:languages[market][0],description:languages[market][1],alternates:{
- canonical:'/'+market,languages:{de:'/de',es:'/es',fr:'/fr',en:'/products'}}};
+ canonical:'/'+market,languages:alternatePaths()}};
 }
 export default async function Market({params}:Props){
  const {market}=await params;
  if(!Object.hasOwn(languages,market)) notFound();
  const t=languages[market];
  return <article lang={market} className="max-w-6xl mx-auto p-6 md:py-14">
- <nav className="flex gap-5 underline"><Link href="/products">English</Link><Link href="/de">Deutsch</Link><Link href="/es">Español</Link><Link href="/fr">Français</Link></nav>
+ <MarketLinks/>
  <h1 className="text-4xl font-semibold mt-10 text-emerald-950">{t[0]}</h1>
  <p className="max-w-3xl my-5">{t[1]}</p><p>{t[7]}</p>
  <a href="#colors" className="inline-block mt-6 rounded-full bg-emerald-900 px-5 py-3 text-white">{t[2]} ↓</a>
  {[true,false].map(colors=><section key={String(colors)} id={colors?'colors':'catalog'} className="scroll-mt-24">
  <h2 className="my-6 text-2xl">{colors?t[2]:t[3]}</h2>
  <div className="grid gap-4 md:grid-cols-3">{catalog.products.filter(p=>p.group.startsWith('Natural Pigment')===colors).map(p=>
- <div key={p.id} className="rounded-xl border p-5"><h3 className="font-semibold">{p.name}</h3>
+ <div key={p.id} className="rounded-xl border p-5 min-w-0 break-words"><h3 className="font-semibold">{p.name}</h3>
  <p>CAS {p.cas}</p><p>{t[4]} · {p.packages||'—'}</p>
+ <Link prefetch={false} className="block mt-3 font-medium text-emerald-900 underline" href={alternatePaths(p.slug)[market]+'#ref-'+p.id}>{labels[market].details} · {p.id} →</Link>
  <a className="mt-3 inline-block text-emerald-800 underline" href={'mailto:info@alvokorbio.com?subject='+encodeURIComponent(p.name)+'&body='+encodeURIComponent(t[6]+' '+p.name+' (CAS '+p.cas+').')}>{t[5]}</a></div>)}</div>
  </section>)}
  </article>

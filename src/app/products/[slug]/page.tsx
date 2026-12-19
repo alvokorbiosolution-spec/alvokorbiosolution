@@ -1,3 +1,4 @@
+import MarketLinks from '@/components/MarketLinks';
 import PigmentPhoto, { pigmentPhoto } from '@/components/PigmentPhoto';
 import InquiryForm from '../../InquiryForm';
 import { notFound } from 'next/navigation';
@@ -55,6 +56,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
   if (pigmentPhoto(product.cas)) {
     const variants = productDataJson.products.filter(p => p.cas === product.cas && p.slug !== product.slug);
     return <article className="mx-auto max-w-5xl px-5 py-12">
+      <MarketLinks slug={product.slug}/>
       <Link href="/natural-colors" className="text-emerald-800 underline">← Natural colors</Link>
       <div className="mt-6 grid md:grid-cols-2 rounded-3xl overflow-hidden bg-[#f6f8ec]">
         <figure className="relative">
@@ -112,6 +114,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
       {/* Block 1: SEO Hero Banner */}
       <section className="bg-gradient-to-b from-green-50 to-white py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <MarketLinks slug={product.slug}/>
           <Link href="/products" className="inline-flex items-center text-gray-600 hover:text-green-600 mb-6">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Products

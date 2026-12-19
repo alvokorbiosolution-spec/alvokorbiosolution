@@ -1,3 +1,4 @@
+import {alternatePaths} from '@/data/markets';
 import productData from '@/data/enviko-products-91.json';
 
 interface ProductItem {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    alternates: { canonical: '/products/' + encodeURIComponent(product.slug) },
+    alternates: { canonical: alternatePaths(product.slug).en, languages: alternatePaths(product.slug) },
     title: [product.name, product.grade, product.purity].filter(Boolean).join(' '),
     description: product.name + ' CAS ' + product.cas + '. Request specifications, sample availability and documentation.',
     keywords: [product.name, product.cas, product.inci_name, product.grade, 'cosmetic raw material', 'India customs', 'free sample'].join(','),
