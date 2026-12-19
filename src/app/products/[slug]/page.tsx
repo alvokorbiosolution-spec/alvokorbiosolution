@@ -1,14 +1,11 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import InquiryForm from '../../InquiryForm';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { 
   ArrowLeft,
   Beaker,
-  Download,
   MessageCircle,
   CheckCircle,
   ShieldCheck,
@@ -49,41 +46,10 @@ const comparisonFeatures = [
   { feature: 'Certifications', weBenefit: 'REACH/HALAL/ISO certified' },
 ];
 
-export default function StandardProductPage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  
-  const [product, setProduct] = useState<AlvokorProduct | null>(null);
-  const [formData, setFormData] = useState({
-    company: '',
-    email: '',
-    quantity: '',
-    message: ''
-  });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-
-  useEffect(() => {
-    // Find product by slug
-    const found = (productDataJson as { products: AlvokorProduct[] }).products.find(
-      (p: AlvokorProduct) => p.slug === slug || p.cas.replace('-', '') === slug.split('-')[0]
-    );
-    if (found) {
-      setProduct(found);
-    }
-  }, [slug]);
-
-  if (!product) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-medium text-gray-900 mb-4">Product Not Found</h1>
-          <Link href="/products">
-            <Button>Back to Products</Button>
-          </Link>
-        </div>
-      </div>
-    );
-  }
+export default async function StandardProductPage({ params }: { params: Promise<{slug: string}> }) {
+  const { slug } = await params;
+  const product = (productDataJson.products as AlvokorProduct[]).find(p => p.slug === slug || encodeURIComponent(p.slug) === slug);
+  if (!product) notFound();
 
   // Generate SEO title
   const seoTitle = seoTitleTemplate(
@@ -106,11 +72,6 @@ export default function StandardProductPage() {
     `Complete certification (${product.certificates.slice(0, 3).join('/')}) for target markets (India/SEA/EU)`,
     `In stock, fast delivery within 3-7 working days`,
   ];
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -152,14 +113,11 @@ export default function StandardProductPage() {
 
           {/* Dual CTA */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
-            <Button size="lg" className="bg-green-600 hover:bg-green-700">
+            <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href="#sample">
               <Beaker className="mr-2 h-5 w-5" />
               {ctaButtons.requestSample.text}
-            </Button>
-            <Button variant="outline" size="lg">
-              <Download className="mr-2 h-5 w-5" />
-              {ctaButtons.downloadCOA.text}
-            </Button>
+            </a></Button>
+            <Button asChild variant="outline" size="lg"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
           </div>
         </div>
       </section>
@@ -245,10 +203,7 @@ export default function StandardProductPage() {
               </Card>
             ))}
           </div>
-          <Button size="lg" className="bg-green-600 hover:bg-green-700">
-            <Download className="mr-2 h-5 w-5" />
-            {documentDownloadText.buttonText}
-          </Button>
+          <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
         </div>
       </section>
 
@@ -265,16 +220,16 @@ export default function StandardProductPage() {
               </div>
             </div>
             <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Request Your Free Sample</h3>
-              <div className="space-y-3">
-                <input type="text" placeholder="Company Name" className="w-full px-4 py-3 border rounded-lg" />
-                <input type="email" placeholder="Email Address" className="w-full px-4 py-3 border rounded-lg" />
-                <input type="text" placeholder="WhatsApp Number" className="w-full px-4 py-3 border rounded-lg" />
+              <h3 className="text-lg font-medium text-gray-900 mb-4" id="sample">Request Your Free Sample</h3>
+              <InquiryForm product={product.name} className="space-y-3">
+                <input type="text" name="company" required aria-label="Company" placeholder="Company Name" className="w-full px-4 py-3 border rounded-lg" />
+                <input type="email" name="email" required aria-label="Email" placeholder="Email Address" className="w-full px-4 py-3 border rounded-lg" />
+                <input type="text" name="phone" aria-label="WhatsApp" placeholder="WhatsApp Number" className="w-full px-4 py-3 border rounded-lg" />
                 <Button className="w-full bg-green-600 hover:bg-green-700">
                   <Beaker className="mr-2 h-5 w-5" />
-                  {samplePolicy.buttonText}
+                  Prepare Sample Email
                 </Button>
-              </div>
+              </InquiryForm>
             </div>
           </div>
         </div>
@@ -301,14 +256,11 @@ export default function StandardProductPage() {
 
           {/* Final Dual CTA */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6">
-            <Button size="lg" className="bg-green-600 hover:bg-green-700">
+            <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href="#sample">
               <Beaker className="mr-2 h-5 w-5" />
               {ctaButtons.requestSample.text}
-            </Button>
-            <Button variant="outline" size="lg">
-              <Download className="mr-2 h-5 w-5" />
-              {ctaButtons.downloadCOA.text}
-            </Button>
+            </a></Button>
+            <Button asChild variant="outline" size="lg"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
           </div>
 
           {/* WhatsApp CTA */}

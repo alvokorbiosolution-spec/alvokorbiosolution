@@ -47,8 +47,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  metadataBase: new URL('https://www.alvokorbiosolution.com'),
   alternates: {
-    canonical: 'https://www.alvokorbiosolution.com',
+    canonical: './',
   },
 };
 

@@ -1,27 +1,13 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { blogArticles } from '@/data/blog-articles';
 
+export const metadata = { title: 'Ingredient Guides and Industry Insights' };
+export const revalidate = 3600;
+
 export default function BlogPage() {
-  const [visibleCount, setVisibleCount] = useState(6);
-  // Current date is set only on the client to avoid hydration mismatch.
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    setNow(new Date());
-  }, []);
-
-  // Only show articles whose publish date has arrived; sort newest first.
-  const sortedArticles = [...blogArticles]
-    .filter((a) => (now ? new Date(a.publishDate).getTime() <= now.getTime() : false))
-    .sort(
-      (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-    );
-
-  const visibleArticles = sortedArticles.slice(0, visibleCount);
-  const hasMore = visibleCount < sortedArticles.length;
+  const now = Date.now();
+  const visibleArticles = blogArticles.filter(a => Date.parse(a.publishDate) <= now)
+    .sort((a,b) => Date.parse(b.publishDate) - Date.parse(a.publishDate));
 
   return (
     <main className="min-h-screen bg-white">
@@ -93,17 +79,6 @@ export default function BlogPage() {
           </div>
         )}
 
-        {/* Load More */}
-        {hasMore && (
-          <div className="text-center mt-12">
-            <button
-              onClick={() => setVisibleCount((prev) => prev + 6)}
-              className="inline-block bg-[#A1BA80] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#8FA76F] transition-colors"
-            >
-              Load More Articles
-            </button>
-          </div>
-        )}
       </section>
 
       {/* CTA */}

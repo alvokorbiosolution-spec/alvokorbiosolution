@@ -4,6 +4,8 @@ import { blogArticles } from '@/data/blog-articles';
 import BlogArticleContent from './BlogArticleContent';
 import type { Metadata } from 'next';
 
+export const revalidate = 3600;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = blogArticles.find((a) => a.slug === slug);
 
-  if (!article) {
+  if (!article || Date.parse(article.publishDate) > Date.now()) {
     return { title: 'Article Not Found | Alvokor BioSolution' };
   }
 
@@ -39,14 +41,10 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const article = blogArticles.find((a) => a.slug === slug);
 
-  if (!article) {
+  if (!article || Date.parse(article.publishDate) > Date.now()) {
     notFound();
   }
 
-  // Scheduled-publish guard: articles dated in the future return 404.
-  if (new Date(article.publishDate).getTime() > Date.now()) {
-    notFound();
-  }
 
   // Find related published articles (same category, excluding current)
   const relatedArticles = blogArticles

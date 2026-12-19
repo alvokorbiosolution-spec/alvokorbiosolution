@@ -1,3 +1,4 @@
+import InquiryForm from '../InquiryForm';
 import { Metadata } from 'next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -68,7 +69,7 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-6">
                 Send Us a Message
               </h2>
-              <form className="space-y-6">
+              <InquiryForm className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -155,9 +156,9 @@ export default function ContactPage() {
                   />
                 </div>
                 <Button type="submit" size="lg" className="w-full bg-brand-600 hover:bg-brand-700">
-                  Send Message <Send className="ml-2 h-4 w-4" />
+                  Prepare Email <Send className="ml-2 h-4 w-4" />
                 </Button>
-              </form>
+              </InquiryForm>
             </div>
 
             {/* Contact Info */}
