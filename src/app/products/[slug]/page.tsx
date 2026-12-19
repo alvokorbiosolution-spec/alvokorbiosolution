@@ -29,7 +29,7 @@ import {
 } from '@/data/standard-templates';
 
 // Import product data
-import productDataJson from '@/data/enviko-products-91.json';
+import productDataJson from '@/data/public-catalog';
 
 // Client cases (standardized)
 const clientCases = [
@@ -103,7 +103,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
   // Generate advantages based on product
   const advantages = [
     `${product.purity || 'High purity'} verified by in-house lab full batch inspection`,
-    `Complete certification (${product.certificates.slice(0, 3).join('/')}) for target markets (India/SEA/EU)`,
+    `Confirm listed documentation (${product.certificates.slice(0, 3).join('/')}) for the destination market`,
     `In stock, fast delivery within 3-7 working days`,
   ];
 

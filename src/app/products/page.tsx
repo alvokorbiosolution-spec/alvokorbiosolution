@@ -27,7 +27,7 @@ import {
   Droplets,
   Heart,
 } from 'lucide-react';
-import envikoProducts from '@/data/enviko-products-91.json';
+import envikoProducts from '@/data/public-catalog';
 
 interface AlvokorProduct {
   id: number;
