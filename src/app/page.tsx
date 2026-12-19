@@ -1,4 +1,5 @@
 'use client';
+import IngredientSpotlight from '@/components/IngredientSpotlight';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -194,6 +195,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <IngredientSpotlight compact />
       {/* ========== Module 3: Product Categories ========== */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">

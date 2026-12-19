@@ -1,4 +1,5 @@
 'use client';
+import Selector from './Selector';
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -138,10 +139,12 @@ export default function AlvokorProductsCatalog() {
           <p className="text-white/70 text-sm">
             {products.length} premium raw materials for cosmetic, food, and pharmaceutical applications
           </p>
+          <nav className="flex flex-wrap gap-5 mt-3 text-white underline"><Link href="/natural-colors">Natural colors</Link><Link href="/de">Deutsch</Link><Link href="/es">Español</Link><Link href="/fr">Français</Link></nav>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8">
+        <Selector />
         {/* Search & Filter Bar */}
         <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
           <div className="grid sm:grid-cols-3 gap-4">

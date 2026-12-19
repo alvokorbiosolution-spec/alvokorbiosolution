@@ -1,3 +1,4 @@
+import additionalPaths from '@/data/additional-paths.json';
 import { MetadataRoute } from 'next';
 import { blogArticles } from '@/data/blog-articles';
 
@@ -91,5 +92,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const products = Array.from(new Set(catalog.products.map(p => p.slug)), slug => ({
     url: baseUrl + '/products/' + encodeURIComponent(slug),
   }));
-  return [...staticPages, { url: baseUrl + '/catalogue' }, ...products, ...blogPages];
+  return [...staticPages, { url: baseUrl + '/catalogue' }, ...[...additionalPaths,'/factory','/resources','/tech','/natural-colors','/de','/es','/fr'].map(path=>({url:baseUrl+path})), ...products, ...blogPages];
 }
