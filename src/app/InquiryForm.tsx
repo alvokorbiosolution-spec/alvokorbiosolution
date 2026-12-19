@@ -23,15 +23,18 @@ export default function InquiryForm({ children, product, subject, className }: {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
+    if (status === 'Submitting…') return;
     const topic = subject || (product ? 'Sample request: ' + product :
       (form.elements.namedItem('subject') as HTMLSelectElement).selectedOptions[0].text);
     const body = Array.from(fields.entries())
       .filter(([key, value]) => key !== 'subject' && String(value).trim())
       .map(([key, value]) => key[0].toUpperCase() + key.slice(1) + ': ' + String(value).trim())
       .join('\r\n');
+    const nextDraft=topic + '\r\n' + body;
+    if(draft===nextDraft)return;
     setStatus('');
     setPayload({id:crypto.randomUUID(),...Object.fromEntries(['name','phone','company','email'].map(key=>[key,String(fields.get(key)||'')]))});
-    setDraft(topic + '\r\n' + body);
+    setDraft(nextDraft);
     setCopied('Copy draft');
     const url = 'mailto:' + address + '?subject=' + encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
     setLink(url.length <= 1900 ? url : '');
@@ -39,10 +42,10 @@ export default function InquiryForm({ children, product, subject, className }: {
 
   return (
     <form method="post" className={className}
-      onSubmit={prepare} onInput={() => setDraft('')}>
+      onSubmit={prepare} onInput={() => {setStatus('');setDraft('')}}>
       <p className="text-sm text-gray-600">Send your inquiry to <a className="underline" href={'mailto:' + address}>{address}</a>.
         {' '}Prepare a draft below, then press Send in your email app.</p>
-      <fieldset className={className} disabled={!ready}>{children}</fieldset>
+      <fieldset className={className} disabled={!ready || status==='Submitting…'}>{children}</fieldset>
       {draft && <div role="status" className="space-y-2">
         {!status && <p>Not sent yet. You can copy the draft and email it to {address}.</p>}
         {link && <a className="block font-semibold underline" href={link}>Open email app</a>}
@@ -56,10 +59,14 @@ export default function InquiryForm({ children, product, subject, className }: {
             setStatus('Submitting…');
             try {
               const reply=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,draft,consent:true})});
+              if(reply.status===400){
+                setStatus('Check email (100 characters), name (80), phone (30) and company (200), or use email.');
+                return;
+              }
               if(reply.status!==202) throw Error();
-              setStatus('Accepted for processing. No email needed.');
+              setStatus('Received for processing. Reference: ' + payload.id);
               const client=window as Window & {dataLayer?:object[]};
-              client.dataLayer?.push({event:'inquiry_accepted',kind:product?'sample':'contact'});
+              try { client.dataLayer?.push({event:'inquiry_accepted',kind:product?'sample':subject?'request':'contact'}); } catch { /* Analytics cannot change the submission result. */ }
             } catch {setStatus('Unable to confirm submission. Please use email.')}
           }}>Submit this inquiry to Alvokor via Zoho CRM</button><p>{status}</p>
         </div>}
