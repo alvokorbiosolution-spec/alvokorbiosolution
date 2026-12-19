@@ -1,3 +1,4 @@
+import PigmentPhoto, { pigmentPhoto } from '@/components/PigmentPhoto';
 import InquiryForm from '../../InquiryForm';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -50,6 +51,39 @@ export default async function StandardProductPage({ params }: { params: Promise<
   const { slug } = await params;
   const product = (productDataJson.products as AlvokorProduct[]).find(p => p.slug === slug || encodeURIComponent(p.slug) === slug);
   if (!product) notFound();
+
+  if (pigmentPhoto(product.cas)) {
+    const variants = productDataJson.products.filter(p => p.cas === product.cas && p.slug !== product.slug);
+    return <article className="mx-auto max-w-5xl px-5 py-12">
+      <Link href="/natural-colors" className="text-emerald-800 underline">← Natural colors</Link>
+      <div className="mt-6 grid md:grid-cols-2 rounded-3xl overflow-hidden bg-[#f6f8ec]">
+        <figure className="relative">
+          <PigmentPhoto cas={product.cas} name={product.name} large/>
+          <figcaption className="absolute bottom-0 w-full bg-[#06452b] text-white px-5 py-3 text-sm border-t-4 border-lime-400">
+            Illustrative image · Confirm shade with a batch sample
+          </figcaption>
+        </figure>
+        <section className="p-6 md:p-10">
+          <p className="uppercase tracking-widest text-sm text-emerald-800">Ingredient spotlight</p>
+          <h1 className="my-5 text-3xl font-bold text-[#06452b]">{product.name}</h1>
+          <dl>{[['CAS',product.cas],['Grade',product.grade],['Listed purity',product.purity],['Form',product.appearance_type],['Packaging',product.packages]].map(([key,value])=>
+            <div className="flex justify-between gap-3 border-t border-[#d1dbca] py-3" key={key}><dt>{key}</dt><dd className="font-semibold">{value}</dd></div>)}</dl>
+          <p className="my-5 text-sm">Confirm origin, assay basis, permitted uses and market requirements against current documents.</p>
+          {variants.map(v=><Link className="block underline text-emerald-800 mb-4" href={'/products/'+v.slug} key={v.id}>Compare {v.name}</Link>)}
+          <Button asChild className="bg-emerald-900"><a href="#sample">Request a sample</a></Button>
+        </section>
+      </div>
+      <section id="sample" className="scroll-mt-20 max-w-2xl mx-auto py-10">
+        <h2 className="mb-4 text-2xl font-semibold">Samples &amp; specifications</h2>
+        <InquiryForm product={product.name} className="grid gap-3">
+          <label>Company<input className="mt-1 border rounded-lg p-3 w-full" name="company" required /></label>
+          <label>Email<input type="email" className="mt-1 border rounded-lg p-3 w-full" name="email" required /></label>
+          <label>Requirements<textarea className="mt-1 border rounded-lg p-3 w-full" name="message" placeholder="Destination, application, quantity and requested documents"/></label>
+          <Button type="submit">Prepare sample request</Button>
+        </InquiryForm>
+      </section>
+    </article>;
+  }
 
   // Generate SEO title
   const seoTitle = seoTitleTemplate(

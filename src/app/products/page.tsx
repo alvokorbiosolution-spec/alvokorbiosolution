@@ -1,4 +1,6 @@
 'use client';
+import PigmentPhoto, { pigmentPhoto } from '@/components/PigmentPhoto';
+
 import Selector from './Selector';
 
 import { useState, useMemo } from 'react';
@@ -275,9 +277,10 @@ export default function AlvokorProductsCatalog() {
                       <CardContent className="p-0">
                         {/* Product Image */}
                         <div className="h-44 bg-[#F5F7FA] relative overflow-hidden flex items-center justify-center">
+                          {pigmentPhoto(product.cas) ? <PigmentPhoto cas={product.cas} name={product.name}/> : (
                           <div className="w-24 h-24 rounded-full bg-white shadow-sm flex items-center justify-center">
                             <FlaskConical className="w-10 h-10 text-[#4A90C2]/30" />
-                          </div>
+                          </div>)}
                           {product.app_scenario && (
                             <Badge className={`absolute top-2 right-2 text-[10px] border ${gradeColors[product.app_scenario] || 'bg-gray-100 text-gray-600'}`}>
                               {gradeLabels[product.app_scenario] || product.grade}
