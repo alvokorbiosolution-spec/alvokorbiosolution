@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const products = (productData as { products: ProductItem[] }).products;
-  const product = products.find((p) => p.slug === resolvedParams.slug);
+  const product = products.find((p) => p.slug === resolvedParams.slug || encodeURIComponent(p.slug) === resolvedParams.slug);
   
   if (!product) {
     return {
@@ -31,11 +31,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  const certStr = product.certificates.filter(c => ['REACH', 'HALAL', 'SGS', 'ISO'].includes(c)).slice(0, 2).join(' & ') || 'SGS';
-  
   return {
-    title: `${product.name} ${product.grade} ${product.purity} | ${certStr} Certified, Free Samples`,
-    description: `${product.name} CAS ${product.cas}. ${product.grade} ${product.purity}. Full customs documents for India/SEA. Free test samples available. REACH/HALAL/SGS certified.`,
+    alternates: { canonical: '/products/' + encodeURIComponent(product.slug) },
+    title: [product.name, product.grade, product.purity].filter(Boolean).join(' '),
+    description: product.name + ' CAS ' + product.cas + '. Request specifications, sample availability and documentation.',
     keywords: [product.name, product.cas, product.inci_name, product.grade, 'cosmetic raw material', 'India customs', 'free sample'].join(','),
   };
 }

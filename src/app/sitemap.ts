@@ -1,6 +1,10 @@
 import { MetadataRoute } from 'next';
 import { blogArticles } from '@/data/blog-articles';
 
+import catalog from '@/data/enviko-products-91.json';
+
+export const revalidate = 3600;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.alvokorbiosolution.com';
   const now = Date.now();
@@ -84,5 +88,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...staticPages, ...blogPages];
+  const products = Array.from(new Set(catalog.products.map(p => p.slug)), slug => ({
+    url: baseUrl + '/products/' + encodeURIComponent(slug),
+  }));
+  return [...staticPages, { url: baseUrl + '/catalogue' }, ...products, ...blogPages];
 }
