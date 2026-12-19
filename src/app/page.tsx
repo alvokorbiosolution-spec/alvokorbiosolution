@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -32,10 +31,6 @@ import {
 
 export default function HomePage() {
   const t = useTranslations('home');
-
-  const certifications = [
-    'cGMP', 'FSMA', 'FSSC 22000', 'ISO 9001', 'KOSHER', 'HALAL', 'Self-GRAS', 'COSMOS', 'FDA', 'REACH'
-  ];
 
   const advantages = [
     { icon: Warehouse, title: 'Multi-Supplier Sourcing', desc: 'Aggregated supply from 8+ partner factories, offering competitive pricing and flexible MOQ options' },
@@ -97,76 +92,57 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      {/* ========== Module 1: Hero Banner ========== */}
-      <section className="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/hero-lab.jpg"
-            alt="Alvokor Biosolution Laboratory"
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#A1BA80]/90 via-[#A1BA80]/70 to-transparent" />
-        </div>
-
-        <div className="relative z-20 max-w-7xl mx-auto px-4 w-full">
+      {/* ========== Module 1: B2B Hero Banner ========== */}
+      <section className="relative min-h-[660px] flex items-center overflow-hidden bg-[#F5F6F4] pt-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_24%,rgba(161,186,128,0.24),transparent_42%),linear-gradient(115deg,#FFFFFF_0%,#F5F6F4_58%,#E9EDE7_100%)]" />
+        <div className="absolute right-[-8rem] top-16 h-[34rem] w-[34rem] rounded-full border border-[#A1BA80]/25" />
+        <div className="absolute right-[-3rem] top-28 h-[24rem] w-[24rem] rounded-full border border-[#A1BA80]/30" />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:px-8">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl lg:text-[48px] font-bold text-white leading-tight mb-6 font-[family-name:var(--font-montserrat)]">
-              Synthetic Biology Raw Material Supplier for Cosmetic, Nutraceutical & Feed Industries
-              <span className="block text-[#4A90C2] text-xl md:text-2xl font-normal mt-3">
-                OEM & ODM Custom Sourcing & Supply Chain Management
-              </span>
-            </h1>
-
-            <div className="flex flex-wrap gap-4 mb-8">
-              <Link href="/products">
-                <Button 
-                  size="lg" 
-                  className="bg-white text-[#A1BA80] hover:bg-gray-100 border-2 border-white font-semibold px-8 text-base"
-                >
-                  View All Products
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button 
-                  size="lg" 
-                  className="bg-[#A1BA80] text-white hover:bg-[#A1BA80]/90 border-2 border-white/30 font-semibold px-8 text-base"
-                >
-                  Request Free Quote
-                  <MessageCircle className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#A1BA80]/50 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#657B69]">Alvokor Biosolution · Global B2B Ingredient Supply</p>
+            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-[#333333] sm:text-5xl lg:text-[3.65rem]">Advanced Ingredients.<span className="block text-[#657B69]">Reliable Global Supply.</span></h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#525B55]">Natural colors, cosmetic ingredients, nutraceutical and food &amp; feed raw materials for manufacturers, formulators and distributors worldwide.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#66716A]">Ingredient sourcing, supplier coordination and technical documentation support for your B2B procurement needs.</p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link href="/products"><Button size="lg" className="border border-[#A1BA80] bg-[#A1BA80] px-8 font-semibold text-[#333333] hover:bg-[#91AA70]">Explore Ingredients <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+              <Link href="/contact"><Button size="lg" variant="outline" className="border border-[#D9D9D9] bg-white/80 px-8 font-semibold text-[#333333] hover:border-[#A1BA80] hover:bg-[#F5F6F4]">Request a Quote <MessageCircle className="ml-2 h-4 w-4" /></Button></Link>
             </div>
-
-            <div className="flex flex-wrap gap-3 text-sm text-white/70">
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> cGMP</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> FDA GRAS</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> ISO 22000</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Kosher &amp; Halal</span>
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#66716A]">
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#A1BA80]" /> B2B ingredient sourcing</span>
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#A1BA80]" /> Technical documents</span>
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#A1BA80]" /> Global supply coordination</span>
             </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/80">
-              <span className="flex items-center gap-1.5"><Mail className="w-4 h-4" /> info@alvokorbio.com</span>
-              <span className="flex items-center gap-1.5"><MessageCircle className="w-4 h-4" /> +86 13918629532</span>
-              <span className="text-white/50">|</span>
-              <span className="text-white/60 italic">Formerly Enviko Bio</span>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#D9D9D9] pt-5 text-sm text-[#525B55]">
+              <span className="inline-flex items-center gap-2"><Mail className="h-4 w-4 text-[#657B69]" /> info@alvokorbio.com</span>
+              <span className="inline-flex items-center gap-2"><MessageCircle className="h-4 w-4 text-[#657B69]" /> +86 13918629532</span>
+            </div>
+          </div>
+          <div className="relative hidden min-h-[430px] items-center justify-center lg:flex">
+            <div className="absolute inset-8 rounded-[2.5rem] border border-[#A1BA80]/35 bg-white/45 shadow-[0_24px_80px_rgba(51,51,51,0.06)]" />
+            <div className="relative w-full max-w-md rounded-[2rem] border border-[#D9D9D9] bg-white/90 p-8 shadow-[0_24px_70px_rgba(51,51,51,0.08)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#829477]">Ingredient Portfolio</p>
+              <div className="mt-5 space-y-4">
+                {[
+                  { title: 'Natural Colors', detail: 'Plant-derived color ingredients' },
+                  { title: 'Cosmetic Ingredients', detail: 'Functional actives and specialty raw materials' },
+                  { title: 'Nutraceutical Ingredients', detail: 'Nutritional and wellness raw materials' },
+                  { title: 'Food & Feed Ingredients', detail: 'Ingredients for industrial applications' },
+                ].map((item, index) => <div key={item.title} className="flex items-start gap-4 border-b border-[#D9D9D9]/70 pb-4 last:border-0 last:pb-0"><span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#A1BA80]/20 text-sm font-semibold text-[#657B69]">0{index + 1}</span><div><p className="font-semibold text-[#333333]">{item.title}</p><p className="mt-1 text-sm text-[#66716A]">{item.detail}</p></div></div>)}
+              </div>
+              <p className="mt-6 border-t border-[#D9D9D9] pt-4 text-xs leading-6 text-[#66716A]">Product specifications and supply details are confirmed for each inquiry.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========== Module 2: Core Advantages (4 Cards) ========== */}
-      <section className="py-20 px-4 bg-[#F5F7FA]">
+      <section className="py-20 px-4 bg-[#F5F6F4]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-[32px] font-bold text-center text-[#333333] mb-4 font-[family-name:var(--font-montserrat)]">
             Why Choose Alvokor
           </h2>
-          <p className="text-center text-[#666666] mb-12 max-w-2xl mx-auto">
-            Integrated biomanufacturing capabilities from lab to commercial scale
+          <p className="text-center text-[#525B55] mb-12 max-w-2xl mx-auto">
+            Ingredient sourcing and supply coordination for manufacturers, formulators and distributors
           </p>
           <div className="grid md:grid-cols-4 gap-6">
             {advantages.map((item, index) => (
@@ -181,10 +157,10 @@ export default function HomePage() {
                   <h3 className="text-[22px] font-semibold text-[#333333] mb-3 font-[family-name:var(--font-montserrat)]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#666666] leading-relaxed mb-4">
+                  <p className="text-sm text-[#525B55] leading-relaxed mb-4">
                     {item.desc}
                   </p>
-                  <span className="text-xs text-[#4A90C2] font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                  <span className="text-xs text-[#657B69] font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                     Learn More <ArrowRight className="w-3 h-3" />
                   </span>
                 </CardContent>
@@ -201,14 +177,14 @@ export default function HomePage() {
             <h2 className="text-[32px] font-bold text-[#333333] mb-4 font-[family-name:var(--font-montserrat)]">
               Core Product Categories
             </h2>
-            <p className="text-[#666666]">4 major product lines covering cosmetic, nutraceutical & feed applications</p>
+            <p className="text-[#525B55]">4 major product lines covering cosmetic, nutraceutical & feed applications</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {productCategories.map((category, index) => (
               <Link key={index} href={category.href} className="group">
                 <Card className="border-none shadow-sm hover:shadow-lg transition-all duration-300 h-full">
                   <CardContent className="p-0">
-                    <div className="h-48 bg-[#F5F7FA] relative overflow-hidden rounded-t-lg">
+                    <div className="h-48 bg-[#F5F6F4] relative overflow-hidden rounded-t-lg">
                       <div className="absolute inset-0 bg-gradient-to-t from-[#A1BA80]/10 to-transparent" />
                       <div className="absolute bottom-3 left-3">
                         <category.icon className="w-8 h-8 text-[#A1BA80]" />
@@ -218,12 +194,12 @@ export default function HomePage() {
                       <h3 className="text-[22px] font-semibold text-[#333333] mb-1 font-[family-name:var(--font-montserrat)]">
                         {category.title}
                       </h3>
-                      <p className="text-xs text-[#999999] mb-4">{category.subtitle}</p>
+                      <p className="text-xs text-[#7C847D] mb-4">{category.subtitle}</p>
                       <div className="space-y-2 mb-4">
                         {category.products.map((product, pIndex) => (
                           <div key={pIndex} className="flex items-center justify-between text-sm">
                             <span className="text-[#333333]">{product.name}</span>
-                            <span className="text-[13px] text-[#4A90C2] font-mono">{product.cas}</span>
+                            <span className="text-[13px] text-[#657B69] font-mono">{product.cas}</span>
                           </div>
                         ))}
                       </div>
@@ -239,81 +215,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========== Module 4: Factory Stats & R&D Data ========== */}
-      <section className="py-20 px-4 bg-[#A1BA80] text-white relative overflow-hidden">
-        {/* Molecular texture background */}
-        <div className="absolute inset-0 opacity-5">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="molecules" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-                <circle cx="20" cy="20" r="2" fill="white" />
-                <circle cx="60" cy="30" r="1.5" fill="white" />
-                <circle cx="40" cy="60" r="1" fill="white" />
-                <line x1="20" y1="20" x2="60" y2="30" stroke="white" strokeWidth="0.5" />
-                <line x1="60" y1="30" x2="40" y2="60" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#molecules)" />
-          </svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-[32px] font-bold mb-4 font-[family-name:var(--font-montserrat)]">
-                Supply Network & Quality Capabilities
-              </h2>
-              <p className="text-white/70 mb-8">
-                Trusted supply chain network with rigorous quality control across all partners
-              </p>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="p-5 border border-white/10 rounded-lg">
-                  <div className="text-3xl font-bold text-[#A1BA80] mb-1">8+</div>
-                  <div className="text-sm text-white/60">Partner Factories</div>
-                </div>
-                <div className="p-5 border border-white/10 rounded-lg">
-                  <div className="text-3xl font-bold text-[#A1BA80] mb-1">500+</div>
-                  <div className="text-sm text-white/60">Products Supplied</div>
-                </div>
-                <div className="p-5 border border-white/10 rounded-lg">
-                  <div className="text-3xl font-bold text-[#A1BA80] mb-1">15+</div>
-                  <div className="text-sm text-white/60">Years Experience</div>
-                </div>
-                <div className="p-5 border border-white/10 rounded-lg">
-                  <div className="text-3xl font-bold text-[#A1BA80] mb-1">30+</div>
-                  <div className="text-sm text-white/60">Export Countries</div>
-                </div>
-              </div>
+      {/* ========== Module 4: Supplier Network & Quality Support ========== */}
+      <section className="py-20 px-4 bg-[#F5F6F4] text-[#333333]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#829477]">Sourcing &amp; Supply</p>
+            <h2 className="mb-5 text-[32px] font-bold font-[family-name:var(--font-montserrat)]">A Practical Partner for Ingredient Procurement</h2>
+            <p className="mb-8 leading-7 text-[#525B55]">We coordinate with ingredient manufacturers and specialist suppliers to help global B2B buyers evaluate raw materials, obtain product documentation and discuss supply requirements.</p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="border-l-2 border-[#A1BA80] pl-4"><h3 className="font-semibold">Supplier Coordination</h3><p className="mt-2 text-sm leading-6 text-[#66716A]">Product and supplier communication for sourcing enquiries.</p></div>
+              <div className="border-l-2 border-[#A1BA80] pl-4"><h3 className="font-semibold">Quality Documentation</h3><p className="mt-2 text-sm leading-6 text-[#66716A]">Product-specific specifications and available quality documents.</p></div>
+              <div className="border-l-2 border-[#A1BA80] pl-4"><h3 className="font-semibold">Sample Coordination</h3><p className="mt-2 text-sm leading-6 text-[#66716A]">Discuss sample availability, quantities and shipping arrangements.</p></div>
+              <div className="border-l-2 border-[#A1BA80] pl-4"><h3 className="font-semibold">Export Support</h3><p className="mt-2 text-sm leading-6 text-[#66716A]">Coordinate logistics and documentation according to each order.</p></div>
             </div>
-            <div className="h-80 rounded-lg bg-gradient-to-br from-[#A1BA80]/20 to-[#F5F7FA] flex items-center justify-center">
-              <div className="text-center p-8">
-                <Globe className="w-16 h-16 text-[#A1BA80] mx-auto mb-4" />
-                <p className="text-[#333] font-medium">Global Sourcing Network</p>
-                <p className="text-sm text-[#999] mt-2">Serving 30+ countries worldwide</p>
-              </div>
-            </div>
+          </div>
+          <div className="rounded-2xl border border-[#D9D9D9] bg-white p-8 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#829477]">For B2B Buyers</p>
+            <h3 className="mt-3 text-2xl font-semibold text-[#333333]">From Product Enquiry to Supply Discussion</h3>
+            <ol className="mt-7 space-y-5">
+              {['Share the ingredient name, grade and intended application','Review available specifications and technical documents','Discuss sample requirements, MOQ and target quantity','Confirm quotation, lead time and shipping details'].map((step, index) => <li key={step} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#A1BA80]/25 text-sm font-semibold text-[#526B4B]">0{index + 1}</span><span className="pt-1 text-sm leading-6 text-[#525B55]">{step}</span></li>)}
+            </ol>
+            <Link href="/contact" className="mt-8 inline-flex items-center gap-2 font-semibold text-[#526B4B] hover:gap-3">Discuss Your Requirements <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
 
-      {/* ========== Module 5: Certification Scroll Bar ========== */}
-      <section className="py-16 px-4 bg-[#F5F7FA] overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-[32px] font-bold text-center text-[#333333] mb-4 font-[family-name:var(--font-montserrat)]">
-            Certifications & Compliance
-          </h2>
-          <p className="text-center text-[#666666] mb-10">Global regulatory certifications for export markets worldwide</p>
-          <div className="relative">
-            <div className="flex gap-8 animate-scroll">
-              {[...certifications, ...certifications].map((cert, index) => (
-                <div
-                  key={index}
-                  className="flex-shrink-0 w-36 h-16 bg-white rounded-lg shadow-sm flex items-center justify-center border border-gray-100"
-                >
-                  <span className="text-sm font-semibold text-[#A1BA80]">{cert}</span>
-                </div>
-              ))}
-            </div>
+      {/* ========== Module 5: Technical Documentation ========== */}
+      <section className="py-16 px-4 bg-white">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#829477]">Technical Support</p>
+            <h2 className="mb-4 text-[32px] font-bold text-[#333333] font-[family-name:var(--font-montserrat)]">Documentation for Informed Sourcing</h2>
+            <p className="text-[#525B55]">Request product-specific technical and quality documents as part of your ingredient evaluation.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Product Specifications', detail: 'Product identity, grade and key parameters', icon: FileText },
+              { title: 'COA', detail: 'Certificate of Analysis, subject to product and batch availability', icon: ShieldCheck },
+              { title: 'TDS', detail: 'Technical Data Sheet for product evaluation', icon: TestTube },
+              { title: 'SDS', detail: 'Safety Data Sheet for handling and review', icon: CheckCircle2 },
+            ].map((item) => <div key={item.title} className="rounded-xl border border-[#D9D9D9] bg-[#F5F6F4] p-6"><item.icon className="mb-4 h-6 w-6 text-[#657B69]" /><h3 className="font-semibold text-[#333333]">{item.title}</h3><p className="mt-2 text-sm leading-6 text-[#66716A]">{item.detail}</p></div>)}
           </div>
         </div>
       </section>
@@ -322,21 +263,21 @@ export default function HomePage() {
       <section className="py-20 px-4 bg-[#A1BA80] text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-[32px] font-bold mb-4 font-[family-name:var(--font-montserrat)]">
-            Get Your Custom Formula & Bulk Price
+            Discuss Your Ingredient Requirements
           </h2>
-          <p className="text-white/70 mb-8 max-w-2xl mx-auto">
-            Contact our technical sales team for customized formulations, bulk pricing, and free samples
+          <p className="text-[#525B55] mb-8 max-w-2xl mx-auto">
+            Contact our team to discuss product specifications, target grades, sample availability and bulk supply requirements.
           </p>
           <Link href="/contact">
             <Button 
               size="lg" 
-              className="bg-white text-[#A1BA80] hover:bg-gray-100 font-semibold px-10 py-6 text-lg"
+              className="bg-[#333333] text-white hover:bg-[#525B55] font-semibold px-10 py-6 text-lg"
             >
-              Contact Us For Quote
+              Request a B2B Quote
               <MessageCircle className="w-5 h-5 ml-2" />
             </Button>
           </Link>
-          <div className="flex flex-wrap justify-center gap-6 mt-10 text-sm text-white/60">
+          <div className="flex flex-wrap justify-center gap-6 mt-10 text-sm text-[#66716A]">
             <span className="flex items-center gap-2">
               <Mail className="w-4 h-4" /> info@alvokorbio.com
             </span>
