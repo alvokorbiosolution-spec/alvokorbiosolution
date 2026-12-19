@@ -59,7 +59,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="text-white" style={{ backgroundColor: '#8C8C8C' }}>
+    <footer className="text-white" style={{ backgroundColor: '#333333' }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
@@ -170,7 +170,7 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('newsletter.placeholder')}
                     required
-                    className="w-full px-4 py-2.5 border border-white/30 rounded-lg text-sm text-[#8C8C8C] placeholder-[#8C8C8C]/60 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all"
+                    className="w-full px-4 py-2.5 border border-white/30 rounded-lg text-sm text-[#333333] placeholder-[#333333]/60 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all"
                     style={{ backgroundColor: '#D9D9D9' }}
                   />
                 </div>
