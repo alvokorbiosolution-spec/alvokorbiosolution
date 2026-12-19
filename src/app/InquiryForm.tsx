@@ -4,9 +4,10 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 const address = 'info@alvokorbio.com';
 
-export default function InquiryForm({ children, product, className }: {
+export default function InquiryForm({ children, product, subject, className }: {
   children: ReactNode;
   product?: string;
+  subject?: string;
   className: string;
 }) {
   const [status,setStatus]=useState('');
@@ -22,8 +23,8 @@ export default function InquiryForm({ children, product, className }: {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
-    const topic = product ? 'Sample request: ' + product :
-      (form.elements.namedItem('subject') as HTMLSelectElement).selectedOptions[0].text;
+    const topic = subject || (product ? 'Sample request: ' + product :
+      (form.elements.namedItem('subject') as HTMLSelectElement).selectedOptions[0].text);
     const body = Array.from(fields.entries())
       .filter(([key, value]) => key !== 'subject' && String(value).trim())
       .map(([key, value]) => key[0].toUpperCase() + key.slice(1) + ': ' + String(value).trim())

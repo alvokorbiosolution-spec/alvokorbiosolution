@@ -1,9 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const socialLinks = [
@@ -28,9 +26,6 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubscribed, setIsSubscribed] = useState(false);
   const t = useTranslations('footer');
 
   const footerNavigation = {
@@ -45,17 +40,6 @@ export default function Footer() {
       { name: t('industries.cosmetics'), href: '/solutions#cosmetics' },
       { name: t('industries.food'), href: '/solutions#agriculture' },
     ],
-  };
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    
-    setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsSubscribed(true);
-    setIsSubmitting(false);
-    setEmail('');
   };
 
   return (
@@ -157,39 +141,7 @@ export default function Footer() {
             <p className="text-sm text-white/80 mb-4">
               {t('newsletter.desc')}
             </p>
-            {isSubscribed ? (
-              <div className="bg-white/20 border border-white/30 rounded-lg p-3 text-sm text-white">
-                ✓ {t('newsletter.success')}
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-3">
-                <div className="relative">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t('newsletter.placeholder')}
-                    required
-                    className="w-full px-4 py-2.5 border border-white/30 rounded-lg text-sm text-[#8C8C8C] placeholder-[#8C8C8C]/60 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all"
-                    style={{ backgroundColor: '#D9D9D9' }}
-                  />
-                </div>
-                <Button 
-                  type="submit" 
-                  disabled={isSubmitting}
-                  className="w-full transition-all duration-300 hover:scale-[1.02] text-white"
-                  style={{ backgroundColor: '#A1BA80' }}
-                >
-                  {isSubmitting ? (
-                    t('newsletter.subscribing')
-                  ) : (
-                    <>
-                      {t('newsletter.subscribe')} <Send className="ml-2 h-4 w-4" />
-                    </>
-                  )}
-                </Button>
-              </form>
-            )}
+            <a className="underline" href="mailto:info@alvokorbio.com?subject=Newsletter%20subscription%20request">Request subscription by email</a>
           </div>
         </div>
 
@@ -202,12 +154,12 @@ export default function Footer() {
               Formerly Enviko Bio | Shanghai Alvokor Biotechnology Co., Ltd.
             </p>
             <div className="flex gap-4 text-sm text-white">
-              <Link href="/privacy" className="hover:opacity-80 transition-opacity">
-                {t('privacy')}
-              </Link>
-              <Link href="/terms" className="hover:opacity-80 transition-opacity">
-                {t('terms')}
-              </Link>
+              <a href="mailto:info@alvokorbio.com?subject=Request%20privacy%20document" className="hover:opacity-80 transition-opacity">
+                Request {t('privacy')}
+              </a>
+              <a href="mailto:info@alvokorbio.com?subject=Request%20terms%20document" className="hover:opacity-80 transition-opacity">
+                Request {t('terms')}
+              </a>
             </div>
           </div>
         </div>
