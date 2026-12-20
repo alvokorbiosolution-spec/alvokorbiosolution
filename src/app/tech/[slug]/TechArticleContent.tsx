@@ -2,7 +2,7 @@
 import InquiryForm from '@/app/InquiryForm';
 
 import { useState } from 'react';
-import catalog from '@/data/enviko-products-91.json';
+
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -27,6 +27,7 @@ interface CategoryInfo {
 }
 
 interface TechArticleContentProps {
+  links: {cas:string;slug:string}[];
   article: Article;
   relatedArticles: Article[];
   categoryInfo?: CategoryInfo;
@@ -136,7 +137,7 @@ function getFAQItems(article: Article) {
   ];
 }
 
-export default function TechArticleContent({ article, relatedArticles, categoryInfo }: TechArticleContentProps) {
+export default function TechArticleContent({ links, article, relatedArticles, categoryInfo }: TechArticleContentProps) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -298,7 +299,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   {article.relatedProducts.map(cas => {
-                    const matches = catalog.products.filter(p => p.cas === cas);
+                    const matches = links.filter(p => p.cas === cas);
                     if (matches.length !== 1) return (
                       <a key={cas} className="bg-blue-50 rounded-lg p-4 text-blue-800" href={'mailto:info@alvokorbio.com?subject='+encodeURIComponent('Availability of CAS '+cas)}>
                         CAS {cas} · Check availability by email

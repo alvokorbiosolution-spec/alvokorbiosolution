@@ -135,7 +135,7 @@ export interface AlvokorProduct {
   packages: string;
   certificates: string[];
   appearance_type: string;
-  supplier: string;
+  supplier?: string;
   app_scenario: 'cosmetic' | 'food' | 'pharmaceutical';
   shelf_life: string;
 }

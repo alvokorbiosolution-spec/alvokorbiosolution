@@ -1,8 +1,8 @@
 'use client';
 import {recordBuyerAction} from '@/components/BuyerEvents';
 import LocalReview from './LocalReview';
-import {useState} from 'react';
-import catalog from '@/data/public-catalog';
+import {useState, useMemo} from 'react';
+import type {PublicProduct} from '@/data/public-catalog';
 import Link from 'next/link';
 import {Button} from '@/components/ui/button';
 import InquiryForm from '../InquiryForm';
@@ -12,7 +12,8 @@ function tokens(s:string) {
     .replace(/natural colou?rs?/g,'natural pigment').replace(/ectoine/g,'ectoin')
     .replace(/skincare/g,'cosmetic').match(/[a-z0-9]+/g) || [])];
 }
-const docs=catalog.products.map(p=>({
+function buildIndex(products: PublicProduct[]) {
+const docs=products.map(p=>({
   p,words:tokens([p.name,p.inci_name,p.group,p.grade,p.appearance_type].join(' ')),
   names:tokens([p.name,p.inci_name].join(' ')),
 }));
@@ -45,8 +46,12 @@ function compare(query:string,grade:string,min:string,certificate:string){
   }).filter(d=>cas.length||d.score>0).sort((a,b)=>b.score-a.score);
 }
 
+return {grades, certificates, compare};
+}
+
 const field='min-w-0 w-full border rounded-lg p-3 bg-white';
-export default function Selector(){
+export default function Selector({products}: {products: PublicProduct[]}){
+  const {grades,certificates,compare}=useMemo(()=>buildIndex(products),[products]);
   const [query,setQuery]=useState('');
   const [grade,setGrade]=useState('');
   const [min,setMin]=useState('');

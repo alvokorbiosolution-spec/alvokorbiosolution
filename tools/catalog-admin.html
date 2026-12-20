@@ -8,14 +8,16 @@ input,button,select{font:inherit;padding:9px;border:1px solid #b4cabc;border-rad
 </style>
 <h1>Alvokor · 中文产品管理</h1>
 <section>选择仓库中的 src/data/enviko-products-91.json，或导入新产品 JSON 数组。仅在本机处理，关闭前请导出草稿。修改后需审核、构建和发布。<p>
-<input id="file" type="file" accept=".json,.csv"><button id="exportBtn">导出完整目录</button> <button id="template">下载 JSON 模板</button> <button id="csv">下载 100 行 CSV 模板</button>
+<input id="file" type="file" accept=".json,.csv"><button id="exportBtn">导出内部完整目录</button> <button id="publicBatch">仅导出新品送审稿</button> <button id="template">下载 JSON 模板</button> <button id="csv">下载 100 行 CSV 模板</button>
 <p>先载入完整 JSON 目录，再导入 UTF-8 CSV。编号可调整，未使用的行请整行删除。CAS 列请设置为文本，避免被表格软件转为日期。网址标识须唯一。保留原表头，必填编号、英文产品名、网址标识、分类、等级和应用。多个文件或认证可用分号分隔。</p></p>
+<p>内部目录包含供应商资料，请勿上传公开仓库。送审稿仅保留本次新增产品的标准字段，清空供应商，排除额外列。请检查其他字段中是否误填了成本、联系人等内部信息。若误导入，请重新载入页面并选择原文件。</p>
 <output id="note" aria-live="polite">等待载入</output></section>
 <main><section><input id="query" placeholder="输入名称、CAS 或编号"><select id="list" size="16" aria-label="产品"></select></section>
 <section><fieldset id="editor"></fieldset><p><button id="save">保存当前修改</button> <button id="add">新增产品</button></p></section></main>
 <script>
 const el=id=>document.getElementById(id);
 const fields={id:'编号',name:'英文产品名',cas:'CAS',slug:'网址标识',inci_name:'INCI 名称',group:'分类',grade:'等级',purity:'纯度',packages:'包装',certificates:'文件或认证（逗号分隔）',appearance_type:'外观',supplier:'供应商',app_scenario:'应用（cosmetic / food / pharmaceutical）',shelf_life:'保质期'};
+let baseline=null;
 let rows=[],selected=-1,base={};
 for(const [k,v] of Object.entries(fields)){
  const label=document.createElement('label'),input=document.createElement('input');
@@ -100,7 +102,10 @@ el('file').onchange=async e=>{
  const data=csv?parseCSV(text):JSON.parse(text),batch=Array.isArray(data)?data:data.products;
  if(!Array.isArray(batch)||!batch.length)throw Error('没有有效产品记录');
  checkBatch(batch,!rows.length&&!Array.isArray(data));
- if(!rows.length&&!Array.isArray(data))base=data;
+ if(!rows.length&&!Array.isArray(data)){
+   base=data;
+   baseline=JSON.stringify(batch);
+ }
  rows=rows.concat(batch);render();report('已载入 '+batch.length+' 条')
  }catch(err){report('未导入。'+err.message)}finally{e.target.value=''}
 };
@@ -115,6 +120,16 @@ el('save').onclick=()=>{
 el('add').onclick=()=>{el('list').selectedIndex=-1;edit(-1)};
 el('query').oninput=render;el('list').onchange=()=>edit(Number(el('list').value));
 function download(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:typeof data==='string'?'text/csv;charset=utf-8':'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+el('publicBatch').onclick=()=>{
+ if(!baseline)return report('请先载入原始完整 JSON 目录');
+ const count=JSON.parse(baseline).length;
+ if(JSON.stringify(rows.slice(0,count))!==baseline)return report('原有产品已修改，请将原有修改与新品分开送审');
+ const batch=rows.slice(count).map(p=>Object.fromEntries(
+   Object.keys(fields).map(k=>[k,k==='supplier'?'':p[k]])));
+ if(!batch.length)return report('没有新增产品');
+ download(batch,'new-products-review.json');
+ report('已导出 '+batch.length+' 条新品，供应商已清空，未发布');
+};
 el('exportBtn').onclick=()=>{if(rows.length)download({...base,products:rows,total:rows.length},'catalog-draft.json')};
 el('template').onclick=()=>download([{...Object.fromEntries(Object.keys(fields).map(k=>[k,''])),id:Math.max(112,...rows.map(p=>p.id))+1,certificates:[]}],'new-products.json');
 </script></html>

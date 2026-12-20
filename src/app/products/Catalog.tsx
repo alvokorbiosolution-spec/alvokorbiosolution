@@ -27,7 +27,7 @@ import {
   Droplets,
   Heart,
 } from 'lucide-react';
-import envikoProducts from '@/data/public-catalog';
+
 
 interface AlvokorProduct {
   id: number;
@@ -41,7 +41,7 @@ interface AlvokorProduct {
   packages: string;
   certificates: string[];
   appearance_type: string;
-  supplier: string;
+
   app_scenario: string;
   shelf_life: string;
 }
@@ -85,8 +85,7 @@ const gradeLabels: Record<string, string> = {
   'pharmaceutical': 'Pharmaceutical Grade',
 };
 
-export default function AlvokorProductsCatalog() {
-  const products = (envikoProducts as { products: AlvokorProduct[] }).products;
+export default function AlvokorProductsCatalog({products}: {products: AlvokorProduct[]}) {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
@@ -146,7 +145,7 @@ export default function AlvokorProductsCatalog() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <Selector />
+        <Selector products={products} />
         {/* Search & Filter Bar */}
         <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
           <div className="grid sm:grid-cols-3 gap-4">

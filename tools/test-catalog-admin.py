@@ -25,6 +25,7 @@ with sync_playwright() as pw:
         row[3]='test-'+str(i)
         row[5:7]=['Natural Pigment(c2411)','Food Grade']
         row[9]='COA; MSDS'
+        row[11]='Example private source'
         row[12]='food'
     def upload(data):
         buf=io.StringIO()
@@ -44,5 +45,15 @@ with sync_playwright() as pw:
     assert out['products'][:112]==original['products']
     assert out['products'][-1]['certificates']==['COA','MSDS']
     assert out['products'][-1]['name']=='Test, "Item" 99'
+    batch=json.loads(download('#publicBatch'))
+    assert len(batch)==100 and all(item['supplier']=='' for item in batch)
+    assert [item['id'] for item in batch]==[item['id'] for item in out['products'][112:]]
+    assert out['products'][-1]['supplier']=='Example private source'
+    page.select_option('#list','0')
+    page.fill('#field_name','Changed record')
+    page.click('#save')
+    page.click('#publicBatch')
+    assert '原有产品已修改' in page.inner_text('#note')
+    print('PASS: supplier redaction and original edit guard')
     print('PASS: template, 100 new rows, duplicate rollback, original 112 unchanged, export')
     browser.close()

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getArticleBySlug, getArticlesByCategory, ARTICLE_CATEGORIES, TECH_ARTICLES } from '@/data/tech-articles';
+import catalog from '@/data/public-catalog';
 import TechArticleContent from './TechArticleContent';
 import ArticleSchema from './ArticleSchema';
 
@@ -78,7 +79,7 @@ export default async function TechArticlePage({ params }: { params: Promise<{ sl
       <ArticleSchema article={article} categoryInfo={categoryInfo} />
       
       {/* Main Content Component */}
-      <TechArticleContent article={article} relatedArticles={relatedArticles} categoryInfo={categoryInfo} />
+      <TechArticleContent links={catalog.products.filter(p=>article.relatedProducts.includes(p.cas)).map(({cas,slug})=>({cas,slug}))} article={article} relatedArticles={relatedArticles} categoryInfo={categoryInfo} />
     </>
   );
 }
