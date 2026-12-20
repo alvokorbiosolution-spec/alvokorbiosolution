@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>Alvokor · 搜索复测记录</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:3vw;color:#153e34;background:#f4f7f1;font:16px/1.6 system-ui}
+h1,h2,p{margin:8px 0}section{padding:20px;margin:16px 0;background:white;border:1px solid #dae7dd;border-radius:16px}
+label{display:block;margin-bottom:10px}input,select,textarea,button{max-width:100%;width:100%;font:inherit;padding:9px;border:1px solid #abc6ba;border-radius:7px;background:white}button{cursor:pointer;background:#096141;color:white;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;white-space:nowrap}small{color:#456259}#question{background:#eef4e4;padding:12px}output{color:#95461b}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Alvokor · 搜索复测</h1>
+<p>每个平台使用独立新会话，保持地区、语言和联网模式一致。先做无品牌问题，再核对品牌信息。仅记录真实结果，禁止粘贴客户信息或密钥。</p>
+<section>
+<div class="grid"><label>平台<select id="platform"></select></label><label>问题<select id="query"></select></label><label>轮次<select id="round"><option>基线</option><option>修订后</option></select></label></div>
+<p id="question" lang="en"></p>
+<small>Google Search 只看前十条自然结果，排除广告。AI 平台记录回答正文与实际引用。API 与网页版分开记录。每组条件每轮保留一条结果。</small>
+<div class="grid">
+<label>日期<input id="date" type="date"></label><label>市场 / 语言<input id="market" placeholder="US / en"></label><label>版本及联网模式<input id="mode" placeholder="Web / Search on"></label>
+<label>提及 Alvokor<select id="mention"><option>待核实</option><option>是</option><option>否</option></select></label>
+<label>官网链接或引用<select id="cite"><option>待核实</option><option>是</option><option>否</option></select></label>
+<label>事实准确性<select id="accuracy"><option>待核实</option><option>准确</option><option>存在偏差</option><option>不适用</option></select></label></div>
+<label>引用的官网网址（选择“是”时必填）<input id="url" placeholder="https://www.alvokorbiosolution.com/..."></label>
+<label>证据摘要与结果链接或截图编号<textarea id="evidence" rows="3"></textarea></label>
+<label>偏差、核验依据及修订内容<textarea id="note" rows="2"></textarea></label>
+<button id="save">新增记录</button> <button id="export">导出 JSON</button>
+<label>合并之前导出的记录<input type="file" id="import" accept=".json"></label>
+<output id="msg" aria-live="polite">仅在当前页面处理。关闭前请导出，记录不会上传。</output>
+</section>
+<section><h2>无品牌发现结果</h2><p>按当前市场和模式筛选。各轮依次显示已测题数、提及率、引用率。仅比较两轮都有记录的问题，空白或失败不计零分。品牌核验问题不参与发现率。</p>
+<div style="overflow:auto"><table><thead><tr><th>平台</th><th>基线</th><th>修订后</th><th>可比对数</th><th>提及率变化</th><th>引用率变化</th></tr></thead><tbody id="summary"></tbody></table></div>
+<h2 id="count"></h2><div id="log"></div></section>
+<script>
+const $=id=>document.getElementById(id);
+const platforms=['ChatGPT','Claude','Grok','Gemini','豆包','DeepSeek','Google Search','Perplexity'];
+const queries=[
+['Q1 · 依克多因采购','Which suppliers in China list cosmetic grade ectoin (CAS 96702-03-3)? Include product page links and note what still needs verification.'],
+['Q2 · 色素采购','Which ingredient suppliers offer beta-carotene and astaxanthin for evaluation? Cite catalog pages and distinguish the grades.'],
+['Q3 · 选型文件','Where can I compare raw material grades and request supporting documents from Chinese cosmetic ingredient suppliers?'],
+['Q4 · 透明质酸钠','Which suppliers list high molecular weight sodium hyaluronate for cosmetics? Include product pages and identify missing molecular weight details.'],
+['Q5 · 包装与询样','Which suppliers list food grade canthaxanthin powder with packaging details and a sample request option?'],
+['Q6 · 原料来源','Which suppliers discuss confirming the origin of marigold lutein and tomato lycopene? Cite sources rather than assuming certification.'],
+['B1 · 品牌核验','What grades and packaging does Alvokor list for ectoin? Give the exact source URL and flag unverified claims.'],
+['B2 · 商标核验','How does Alvokor display the brand names UltiWell and UltiGlow in its official catalog? Quote the exact spelling and symbols.']
+];
+platforms.forEach(p=>$('platform').add(new Option(p,p)));
+queries.forEach(([name])=>$('query').add(new Option(name,name.slice(0,2))));
+const keys=['platform','query','round','date','market','mode','mention','cite','accuracy','url','evidence','note'];
+const rows=[];
+const key=r=>JSON.stringify([r.platform,r.query,r.market,r.mode,r.round]);
+function validate(r){
+ if(!r||keys.some(k=>typeof r[k]!=='string')||Object.keys(r).some(k=>!keys.includes(k)))throw Error('记录格式错误');
+ for(const k of ['platform','query','round','mention','cite','accuracy'])if(!Array.from($(k).options).some(o=>o.value===r[k]))throw Error('选项无效');
+ if(!r.market.trim()||!r.mode.trim()||!r.evidence.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||[r.mention,r.cite].includes('待核实'))throw Error('请填写日期、市场、模式、提及、引用与证据');
+ if(r.accuracy==='存在偏差'&&!r.note.trim())throw Error('请记录偏差及依据');
+ if(r.cite==='是'){
+  const u=new URL(r.url);
+  if(u.protocol!=='https:'||u.username||u.password||!['www.alvokorbiosolution.com','alvokorbiosolution.com'].includes(u.hostname))throw Error('请输入真实官网网址');
+ }else if(r.url)throw Error('未引用时请留空网址');
+}
+function add(batch){
+ if(!Array.isArray(batch))throw Error('文件格式错误');
+ const known=new Set(rows.map(key));
+ for(const r of batch){validate(r);if(known.has(key(r)))throw Error('同一条件和轮次已有记录。请先核对，未覆盖原数据。');known.add(key(r))}
+ rows.push(...batch);draw();$('msg').textContent='已载入 '+batch.length+' 条。关闭前请导出。';
+}
+function draw(){
+ const subset=rows.filter(r=>r.market===$('market').value.trim()&&r.mode===$('mode').value.trim());
+ $('summary').replaceChildren();
+ for(const p of platforms){
+  const a=subset.filter(r=>r.platform===p&&r.query.startsWith('Q'));
+  const before=a.filter(r=>r.round==='基线'),after=a.filter(r=>r.round==='修订后');
+  const pairs=before.map(b=>[b,after.find(x=>x.query===b.query)]).filter(pair=>pair[1]);
+  function diff(k){return pairs.length?(100*pairs.reduce((v,[b,f])=>v+Number(f[k]==='是')-Number(b[k]==='是'),0)/pairs.length).toFixed(1)+' 个百分点':'—'}
+  const rate=(group,k)=>(100*group.filter(r=>r[k]==='是').length/group.length).toFixed(1)+'%';
+  const report=group=>group.length?[group.length+'/6',rate(group,'mention'),rate(group,'cite')].join(' · '):'未测';
+  const tr=$('summary').insertRow();
+  for(const x of [p,report(before),report(after),pairs.length,diff('mention'),diff('cite')])tr.insertCell().textContent=x;
+ }
+ $('count').textContent='当前条件 '+subset.length+' 条 · 全部 '+rows.length+' 条';
+ $('log').replaceChildren();
+ for(const r of subset){
+  const d=document.createElement('details'),s=document.createElement('summary'),pre=document.createElement('pre');
+  s.textContent=[r.date,r.platform,r.query,r.round,r.accuracy].join(' · ');
+  pre.textContent=[queries.find(q=>q[0].startsWith(r.query))[1],r.evidence,r.url,r.note].join('\n');
+  d.append(s,pre);$('log').append(d)
+ }
+}
+function clearResult(){for(const k of ['mention','cite','accuracy'])$(k).selectedIndex=0;for(const k of ['url','note','evidence'])$(k).value=''}
+for(const k of ['platform','query','round'])$(k).onchange=()=>{clearResult();$('question').textContent=queries[$('query').selectedIndex][1]};
+$('query').onchange();
+$('market').oninput=$('mode').oninput=draw;
+$('save').onclick=()=>{try{add([Object.fromEntries(keys.map(k=>[k,$(k).value.trim()]))]);clearResult()}catch(e){$('msg').textContent=e.message}};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,rows},null,2)],{type:'application/json'}));a.download='alvokor-geo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.version!==1)throw Error('版本不符');add(d.rows);if(d.rows.length){$('market').value=d.rows[0].market;$('mode').value=d.rows[0].mode;draw()}}catch(err){$('msg').textContent=err.message}finally{e.target.value=''}};
+draw();
+</script></html>
