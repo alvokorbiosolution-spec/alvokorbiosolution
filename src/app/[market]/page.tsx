@@ -25,7 +25,7 @@ export default async function Market({params}:Props){
  const t=languages[market];
  return <article lang={market} className="max-w-6xl mx-auto p-6 md:py-14">
  <MarketLinks/>
- <h1 className="text-4xl font-semibold mt-10 text-emerald-950">{t[0]}</h1>
+ <h1 className="text-3xl sm:text-4xl hyphens-auto break-words font-semibold mt-10 text-emerald-950">{t[0]}</h1>
  <p className="max-w-3xl my-5">{t[1]}</p><p>{t[7]}</p>
  <a href="#colors" className="inline-block mt-6 rounded-full bg-emerald-900 px-5 py-3 text-white">{t[2]} ↓</a>
  {[true,false].map(colors=><section key={String(colors)} id={colors?'colors':'catalog'} className="scroll-mt-24">

@@ -44,6 +44,21 @@ with sync_playwright() as pw:
         assert 'High MW' in detail.locator('textarea').input_value()
         assert p.evaluate('document.documentElement.scrollWidth')==360
         assert p.locator('article').first.get_attribute('lang')==lang
+        assert p.locator('html').get_attribute('lang')==lang
+        assert p.locator('header').locator('..').get_attribute('lang')==lang
+        assert p.locator('header a[href="#contact"]').inner_text()=={'de':'Kontakt','fr':'Contact','es':'Contacto'}[lang]
+        assert detail.locator('a[href*="body="]').get_attribute('href').startswith('mailto:info@alvokorbio.com?')
+        p.locator('header a[href="#contact"]').click()
+        p.wait_for_url('**#contact')
+        assert p.locator('footer a[href^="mailto:"]').count()==2
+        p.locator('header a[href$="#colors"]').click()
+        p.wait_for_url(local+'/'+lang+'#colors')
+        p.locator('#colors').wait_for()
+        assert p.evaluate('document.documentElement.scrollWidth')==360
+        p.locator('article nav a[lang="en"]').click()
+        p.wait_for_url(local+'/products')
+        p.wait_for_function("document.documentElement.lang === 'en'")
+        assert p.locator('header a[href="/catalogue"]').count()>0
     print('PASS: mobile catalog and localized inquiry for second variant')
     p.unroute_all(behavior='wait')
     b.close()
