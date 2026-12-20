@@ -1,4 +1,5 @@
 'use client';
+import {recordBuyerAction} from '@/components/BuyerEvents';
 import LocalReview from './LocalReview';
 import {useState} from 'react';
 import catalog from '@/data/public-catalog';
@@ -63,7 +64,11 @@ export default function Selector(){
   return <details id="selector" className="border rounded-xl p-5 mb-6 scroll-mt-20">
     <summary className="font-semibold cursor-pointer text-emerald-900">Product selection assistant · Compare ingredients</summary>
     <p className="my-3 text-sm">Search by catalog terms or exact CAS number. Percentages are treated as minimum purity. Only explicit minimum assays qualify. Verify documents, packing and local suitability before ordering.</p>
-    <form className="grid sm:grid-cols-2 gap-3" onChange={()=>{setShow(false);setChosen([])}} onSubmit={e=>{e.preventDefault();setShow(true)}}>
+    <form className="grid sm:grid-cols-2 gap-3" onChange={()=>{setShow(false);setChosen([])}} onSubmit={e=>{
+      e.preventDefault();
+      setShow(true);
+      recordBuyerAction({event:'catalog_compare',kind:compare(query,grade,min,certificate).length?'results':'no_results'});
+    }}>
       <label className="sm:col-span-2">Ingredient or CAS
         <input className={field} aria-label="Requirements" placeholder="e.g. Ectoin or 96702-03-3" required maxLength={200} value={query} onChange={e=>setQuery(e.target.value)}/>
       </label>

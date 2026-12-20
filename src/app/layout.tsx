@@ -1,3 +1,4 @@
+import BuyerEvents from '@/components/BuyerEvents';
 import { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -86,8 +87,11 @@ export default async function RootLayout({
           <WhatsAppFloat phoneNumber="8613918629532" />
           <ExitIntentPopup />
         </NextIntlClientProvider>
-        <ApolloTracker />
-        <GtmTracker />
+        <BuyerEvents />
+        {process.env.VERCEL_ENV === 'production' && <>
+          <ApolloTracker />
+          <GtmTracker />
+        </>}
       </body>
     </html>
   );

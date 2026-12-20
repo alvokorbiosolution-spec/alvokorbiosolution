@@ -1,4 +1,5 @@
 'use client';
+import {recordBuyerAction} from '@/components/BuyerEvents';
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
@@ -19,6 +20,8 @@ export default function InquiryForm({ children, product, subject, className }: {
 
   useEffect(() => setReady(true), []);
 
+  const kind=product?'sample':subject==='Ingredient sourcing inquiry'?'selection':subject?'request':'contact';
+
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -35,6 +38,7 @@ export default function InquiryForm({ children, product, subject, className }: {
     setStatus('');
     setPayload({id:crypto.randomUUID(),...Object.fromEntries(['name','phone','company','email'].map(key=>[key,String(fields.get(key)||'')]))});
     setDraft(nextDraft);
+    recordBuyerAction({event:'inquiry_draft',kind});
     setCopied('Copy draft');
     const url = 'mailto:' + address + '?subject=' + encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
     setLink(url.length <= 1900 ? url : '');
@@ -48,7 +52,10 @@ export default function InquiryForm({ children, product, subject, className }: {
       <fieldset className={className} disabled={!ready || status==='Submitting…'}>{children}</fieldset>
       {draft && <div role="status" className="space-y-2">
         {!status && <p>Not sent yet. You can copy the draft and email it to {address}.</p>}
-        {link && <a className="block font-semibold underline" href={link}>Open email app</a>}
+        {link && <button type="button" className="block font-semibold underline" onClick={()=>{
+          recordBuyerAction({event:'buyer_contact_click',kind:'email'});
+          window.location.assign(link);
+        }}>Open email app</button>}
         <textarea aria-label="Inquiry draft" readOnly value={draft} rows={5} onFocus={e => e.target.select()} className="w-full border rounded p-2" />
         <button type="button" className="underline" onClick={async () => {
           try { await navigator.clipboard.writeText(draft); setCopied('Copied'); }
@@ -65,8 +72,7 @@ export default function InquiryForm({ children, product, subject, className }: {
               }
               if(reply.status!==202) throw Error();
               setStatus('Received for processing. Reference: ' + payload.id);
-              const client=window as Window & {dataLayer?:object[]};
-              try { client.dataLayer?.push({event:'inquiry_accepted',kind:product?'sample':subject?'request':'contact'}); } catch { /* Analytics cannot change the submission result. */ }
+              recordBuyerAction({event:'inquiry_accepted',kind});
             } catch {setStatus('Unable to confirm submission. Please use email.')}
           }}>Submit this inquiry to Alvokor via Zoho CRM</button><p>{status}</p>
         </div>}
