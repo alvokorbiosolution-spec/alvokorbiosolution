@@ -96,5 +96,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const localized = locales.flatMap(locale=>products.map(({url})=>({
     url:baseUrl+'/'+locale+url.slice(baseUrl.length),
   })));
-  return [...staticPages, { url: baseUrl + '/catalogue' }, ...[...additionalPaths,'/factory','/resources','/tech','/natural-colors','/de','/es','/fr'].map(path=>({url:baseUrl+path})), ...products, ...localized, ...blogPages];
+  return [...staticPages, ...locales.map(locale=>({url:baseUrl+'/'+locale+'/about'})), { url: baseUrl + '/catalogue' }, ...[...additionalPaths,'/factory','/resources','/tech','/natural-colors','/de','/es','/fr'].map(path=>({url:baseUrl+path})), ...products, ...localized, ...blogPages];
 }

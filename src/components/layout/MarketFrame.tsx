@@ -45,6 +45,7 @@ export default function MarketFrame({children, header, footer}: {
         </div>
         <div className="flex flex-col gap-3 underline">
           <a href={'mailto:info@alvokorbio.com?subject='+encodeURIComponent(privacy)}>{privacy}</a>
+          <Link href={home+"/about"}>{{de:"Über Alvokor",es:"Sobre Alvokor",fr:"À propos d’Alvokor"}[market]}</Link>
           <Link href="/" lang="en">Alvokor · English ↗</Link>
         </div>
       </div>

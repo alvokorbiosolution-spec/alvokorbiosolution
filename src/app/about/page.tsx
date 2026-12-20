@@ -82,6 +82,7 @@ export default function AboutPage() {
             <h1 className="text-[48px] font-bold text-white mb-6 font-[family-name:var(--font-montserrat)]">
               About Alvokor
             </h1>
+            <nav className="flex flex-wrap gap-5 text-white underline mb-4"><Link href="/de/about" lang="de">Deutsch</Link><Link href="/es/about" lang="es">Español</Link><Link href="/fr/about" lang="fr">Français</Link></nav>
             <p className="text-lg text-white/80 leading-relaxed max-w-2xl">
               Shanghai Alvokor Biotechnology Co., Ltd. (formerly Enviko Bio) is a specialized sourcing and supply chain partner 
               for high-value biosynthetic ingredients. We collaborate with a network of GMP-certified 
