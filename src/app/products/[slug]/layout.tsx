@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: alternatePaths(product.slug).en, languages: alternatePaths(product.slug) },
     title: [product.name, product.grade, product.purity].filter(Boolean).join(' '),
     description: product.name + ' CAS ' + product.cas + '. Request specifications, sample availability and documentation.',
-    keywords: [product.name, product.cas, product.inci_name, product.grade, 'cosmetic raw material', 'India customs', 'free sample'].join(','),
+    keywords: [product.name, product.cas, product.inci_name, product.grade, 'ingredient specifications'].join(','),
   };
 }
 

@@ -24,29 +24,12 @@ import {
   samplePolicy,
   faqItems,
   ctaButtons,
-  appearanceTypes,
   categoryToScenario,
   AlvokorProduct,
 } from '@/data/standard-templates';
 
 // Import product data
 import productDataJson from '@/data/public-catalog';
-
-// Client cases (standardized)
-const clientCases = [
-  { region: 'India', client: 'Mumbai Cosmetic Factory', feedback: 'Stable quality, full customs support, delivery within 7 days', orderQty: '50kg/month' },
-  { region: 'Vietnam', client: 'Ho Chi Minh Skincare Brand', feedback: 'Excellent quality, competitive pricing, seamless import', orderQty: '20kg/batch' },
-  { region: 'Thailand', client: 'Bangkok Personal Care', feedback: 'High purity, great customer service', orderQty: '30kg/order' },
-];
-
-// Comparison table (standardized)
-const comparisonFeatures = [
-  { feature: 'Purity', weBenefit: 'Verified by in-house lab batch inspection' },
-  { feature: 'Batch Consistency', weBenefit: 'Stable batch-to-batch quality' },
-  { feature: 'Customs Documents', weBenefit: 'Full COA/TDS/MSDS for India/SEA' },
-  { feature: 'Sample Policy', weBenefit: '10-50g free sample available' },
-  { feature: 'Certifications', weBenefit: 'REACH/HALAL/ISO certified' },
-];
 
 export default async function StandardProductPage({ params }: { params: Promise<{slug: string}> }) {
   const { slug } = await params;
@@ -88,25 +71,14 @@ export default async function StandardProductPage({ params }: { params: Promise<
   }
 
   // Generate SEO title
-  const seoTitle = seoTitleTemplate(
-    product.name,
-    product.grade,
-    product.purity,
-    product.certificates
-  );
-
-  // Get application scenario
-  const scenario = categoryToScenario[product.group] || product.app_scenario || 'cosmetic';
-  const appContent = applicationScenarios[scenario];
-
-  // Get appearance description
-  const appearanceDesc = appearanceTypes[product.appearance_type] || 'White to off-white powder';
-
-  // Generate advantages based on product
+  const seoTitle = seoTitleTemplate(product.name, product.grade, product.purity);
+  const scenario = categoryToScenario[product.group] || product.app_scenario;
+  const appContent = applicationScenarios[scenario as keyof typeof applicationScenarios] || applicationScenarios.general;
+  const appearanceDesc = product.appearance_type || 'Confirm with supplier';
   const advantages = [
-    `${product.purity || 'High purity'} verified by in-house lab full batch inspection`,
-    `Confirm listed documentation (${product.certificates.slice(0, 3).join('/')}) for the destination market`,
-    `In stock, fast delivery within 3-7 working days`,
+    'Compare the batch assay with your required specification.',
+    'Confirm the documents required for your destination market.',
+    'Check stock and lead time for your order quantity.',
   ];
 
   return (
@@ -125,7 +97,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
             {product.certificates.slice(0, 4).map((cert, index) => (
               <div key={index} className="flex items-center gap-1 px-3 py-1.5 bg-white rounded-full shadow-sm border">
                 <ShieldCheck className="w-4 h-4 text-green-600" />
-                <span className="text-sm font-medium text-gray-700">{cert}</span>
+                <span className="text-sm font-medium text-gray-700">{cert} · verify availability</span>
               </div>
             ))}
           </div>
@@ -138,13 +110,13 @@ export default async function StandardProductPage({ params }: { params: Promise<
           {/* Key Benefits */}
           <div className="flex flex-wrap justify-center gap-2 mb-6">
             <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 rounded-lg text-sm">
-              <CheckCircle className="w-4 h-4" /> India Customs Ready
+              <CheckCircle className="w-4 h-4" /> Check Import Requirements
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-sm">
-              <Truck className="w-4 h-4" /> Fast Delivery 3-7 Days
+              <Truck className="w-4 h-4" /> Confirm Lead Time
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-50 text-orange-700 rounded-lg text-sm">
-              <Beaker className="w-4 h-4" /> Free 10-50g Sample
+              <Beaker className="w-4 h-4" /> Sample Inquiry
             </span>
           </div>
 
@@ -159,10 +131,10 @@ export default async function StandardProductPage({ params }: { params: Promise<
         </div>
       </section>
 
-      {/* Block 2: Core Advantages */}
+      {/* Block 2: Before You Order */}
       <section className="py-8 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-6">Core Advantages</h2>
+          <h2 className="text-xl font-medium text-gray-900 mb-6">Before You Order</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {advantages.map((adv, index) => (
               <Card key={index} className="border-0 shadow-md">
@@ -232,7 +204,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
           <p className="text-gray-600 mb-6">{documentDownloadText.content}</p>
           <div className="grid md:grid-cols-4 gap-4 mb-6">
             {['COA', 'TDS', 'MSDS', 'Certificate'].map((doc, index) => (
-              <Card key={index} className="border-0 shadow-md hover:shadow-lg transition-shadow cursor-pointer">
+              <Card key={index} className="border-0 shadow-md">
                 <CardContent className="p-4 text-center">
                   <FileText className="w-8 h-8 mx-auto mb-2 text-green-600" />
                   <p className="font-medium text-gray-900">{doc}</p>
@@ -257,7 +229,7 @@ export default async function StandardProductPage({ params }: { params: Promise<
               </div>
             </div>
             <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4" id="sample">Request Your Free Sample</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-4" id="sample">Request a Sample</h3>
               <InquiryForm product={product.name} className="space-y-3">
                 <input type="text" name="company" required aria-label="Company" placeholder="Company Name" className="w-full px-4 py-3 border rounded-lg" />
                 <input type="email" name="email" required aria-label="Email" placeholder="Email Address" className="w-full px-4 py-3 border rounded-lg" />
