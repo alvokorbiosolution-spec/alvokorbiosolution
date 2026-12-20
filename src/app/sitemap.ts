@@ -1,3 +1,5 @@
+import {locales} from '@/data/markets';
+import additionalPaths from '@/data/additional-paths.json';
 import { MetadataRoute } from 'next';
 import { blogArticles } from '@/data/blog-articles';
 
@@ -91,5 +93,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const products = Array.from(new Set(catalog.products.map(p => p.slug)), slug => ({
     url: baseUrl + '/products/' + encodeURIComponent(slug),
   }));
-  return [...staticPages, { url: baseUrl + '/catalogue' }, ...products, ...blogPages];
+  const localized = locales.flatMap(locale=>products.map(({url})=>({
+    url:baseUrl+'/'+locale+url.slice(baseUrl.length),
+  })));
+  return [...staticPages, ...locales.map(locale=>({url:baseUrl+'/'+locale+'/about'})), { url: baseUrl + '/catalogue' }, ...[...additionalPaths,'/factory','/resources','/tech','/natural-colors','/de','/es','/fr'].map(path=>({url:baseUrl+path})), ...products, ...localized, ...blogPages];
 }

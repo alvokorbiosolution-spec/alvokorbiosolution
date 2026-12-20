@@ -220,11 +220,11 @@ export default function ContactPage() {
             Have Questions?
           </h2>
           <p className="text-lg text-gray-600 mb-8">
-            Check out our frequently asked questions or reach out to our team directly.
+            Browse the ingredient catalog or email our team with your questions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="bg-brand-600 hover:bg-brand-700">
-              <a href="/faq">View FAQ</a>
+              <a href="/products">View Products</a>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a href="mailto:info@alvokorbio.com">Email Support</a>

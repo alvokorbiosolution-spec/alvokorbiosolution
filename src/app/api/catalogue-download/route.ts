@@ -1,121 +1,14 @@
 import { NextResponse } from 'next/server';
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel, AlignmentType, BorderStyle, WidthType } from 'docx';
 
-const productCategories = [
-  {
-    category: 'Core Nutrition',
-    description: 'Essential nutritional foundation for daily wellness',
-    products: [
-      { name: 'UltiWell® Core', description: 'Foundation and core nutritional supplements' },
-      { name: 'UltiWell® Vitality', description: 'Energy enhancement and vitality boost' },
-      { name: 'UltiWell® Balance', description: 'Body balance and coordination support' },
-      { name: 'UltiWell® Pure', description: 'Pure, contaminant-free supplements' },
-      { name: 'UltiWell® Elevate', description: 'Overall health and quality of life enhancement' },
-      { name: 'UltiWell® NutriBoost', description: 'Comprehensive nutritional support' },
-    ],
-  },
-  {
-    category: 'Brain & Cognitive',
-    description: 'Mental clarity, focus and cognitive performance',
-    products: [
-      { name: 'UltiWell® Clarity', description: 'Brain health and mental clarity' },
-      { name: 'UltiWell® Focus', description: 'Attention and cognitive function enhancement' },
-      { name: 'UltiWell® BrainBoost', description: 'Memory and cognitive performance support' },
-    ],
-  },
-  {
-    category: 'Energy & Sports',
-    description: 'Performance, strength and recovery solutions',
-    products: [
-      { name: 'UltiWell® Strength', description: 'Muscle and physical strength enhancement' },
-      { name: 'UltiWell® Active', description: 'Active lifestyle and sports nutrition' },
-      { name: 'UltiWell® Energy', description: 'Energy boost and endurance support' },
-      { name: 'UltiWell® SportPerformance', description: 'High-performance nutrition for athletes' },
-      { name: 'UltiWell® Recovery Series', description: 'Post-exercise recovery and muscle relief' },
-    ],
-  },
-  {
-    category: 'Anti-Aging & Beauty',
-    description: 'Youthful vitality and skin health',
-    products: [
-      { name: 'UltiWell® Renew', description: 'Anti-aging and vitality restoration' },
-      { name: 'UltiWell® Ageless', description: 'Anti-aging and skin care' },
-      { name: 'UltiWell® YouthVibe', description: 'Health and vitality for the young generation' },
-      { name: 'UltiWell® Glow', description: 'Skin health and beauty' },
-      { name: 'UltiWell® SkinNutritious', description: 'Skin health and beauty nutrition' },
-      { name: 'UltiWell® Body Care Series', description: 'Skin health and body care products' },
-    ],
-  },
-  {
-    category: 'Heart & Circulation',
-    description: 'Cardiovascular health and blood circulation',
-    products: [
-      { name: 'UltiWell® Pulse', description: 'Heart health and blood circulation' },
-      { name: 'UltiWell® CardioFit', description: 'Cardiovascular health promotion' },
-    ],
-  },
-  {
-    category: 'Immune Support',
-    description: 'Immune system defense and protection',
-    products: [
-      { name: 'UltiWell® Shield', description: 'Immune system support and protection' },
-      { name: 'UltiWell® ImmunoShield', description: 'Immune system enhancement' },
-    ],
-  },
-  {
-    category: 'Joint & Mobility',
-    description: 'Joint health, flexibility and mobility',
-    products: [
-      { name: 'UltiWell® Flex', description: 'Joint health and flexibility' },
-      { name: 'UltiWell® Mobility', description: 'Joint flexibility and pain relief' },
-    ],
-  },
-  {
-    category: 'Sleep & Relaxation',
-    description: 'Restful sleep and stress management',
-    products: [
-      { name: 'UltiWell® Harmony', description: 'Mind-body harmony and relaxation' },
-      { name: 'UltiWell® Calm', description: 'Stress management and relaxation' },
-      { name: 'UltiWell® Zenith', description: 'Premium flagship product line' },
-      { name: 'UltiWell® Restful', description: 'Sleep quality improvement' },
-      { name: 'UltiWell® Sleep Series', description: 'Sleep quality and pattern improvement' },
-      { name: 'UltiWell® Relaxation Series', description: 'Stress management and relaxation' },
-      { name: 'UltiWell® Mind Soothing Series', description: 'Mental health support and relaxation' },
-    ],
-  },
-  {
-    category: 'Digestive Health',
-    description: 'Digestion, detox and liver support',
-    products: [
-      { name: 'UltiWell® Digest', description: 'Digestive system health support' },
-      { name: 'UltiWell® Cleanse', description: 'Body detoxification and cleansing' },
-      { name: 'UltiWell® LiverSupport', description: 'Liver health and detoxification' },
-      { name: 'UltiWell® KetoBalance', description: 'Keto diet and weight management' },
-    ],
-  },
-  {
-    category: 'Specialized Care',
-    description: 'Targeted solutions for specific needs',
-    products: [
-      { name: 'UltiWell® MenopauseEase', description: 'Menopause symptom relief' },
-      { name: 'UltiWell® EyeVive', description: 'Eye health and vision protection' },
-      { name: 'UltiWell® Elderly Care Series', description: 'Quality of life products for seniors' },
-    ],
-  },
-  {
-    category: 'Lifestyle Solutions',
-    description: 'Daily wellness and lifestyle support',
-    products: [
-      { name: 'UltiWell® VeganPure', description: 'Vegan and pure supplements' },
-      { name: 'UltiWell® Travel Series', description: 'Portable products for travelers' },
-      { name: 'UltiWell® Healthy Diet Series', description: 'Nutritious food and beverages' },
-      { name: 'UltiWell® Daily Care Series', description: 'Daily comfort and wellness tools' },
-      { name: 'UltiWell® Environment Optimization Series', description: 'Living and working environment enhancement' },
-    ],
-  },
-];
+import {ultiGlowCategories, ultiWellCategories} from '@/data/brand-catalogue';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const glow = new URL(request.url).searchParams.get('brand') === 'ultiglow';
+  const productCategories = glow ? ultiGlowCategories : [...ultiWellCategories, ...ultiGlowCategories];
+  const brand = glow ? 'UltiGlow™' : 'UltiWell® & UltiGlow™';
+  const file = glow ? 'UltiGlow' : 'Alvokor';
+
   const children: (Paragraph | Table)[] = [];
 
   // Title
@@ -123,7 +16,7 @@ export async function GET() {
     new Paragraph({
       children: [
         new TextRun({
-          text: 'UltiWell® Product Catalogue 2026',
+          text: brand + ' Product Catalogue 2026',
           bold: true,
           size: 48,
           color: 'A1BA80',
@@ -140,7 +33,7 @@ export async function GET() {
     new Paragraph({
       children: [
         new TextRun({
-          text: '「Ultimate Wellness」',
+          text: 'Confirm current formulation, specifications and availability before ordering.',
           size: 24,
           color: '666666',
         }),
@@ -201,7 +94,7 @@ export async function GET() {
       new Paragraph({
         children: [
           new TextRun({
-            text: cat.description,
+            text: cat.products.length + ' products',
             italics: true,
             size: 20,
             color: '666666',
@@ -226,7 +119,7 @@ export async function GET() {
           new TableCell({
             children: [
               new Paragraph({
-                children: [new TextRun({ text: 'Description', bold: true, size: 20 })],
+                children: [new TextRun({ text: 'Listed ingredients', bold: true, size: 20 })],
               }),
             ],
             width: { size: 60, type: WidthType.PERCENTAGE },
@@ -249,7 +142,7 @@ export async function GET() {
             new TableCell({
               children: [
                 new Paragraph({
-                  children: [new TextRun({ text: product.description, size: 18 })],
+                  children: [new TextRun({ text: product.ingredients.join(', '), size: 18 })],
                 }),
               ],
             }),
@@ -367,7 +260,7 @@ export async function GET() {
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'Content-Disposition': 'attachment; filename="UltiWell-Product-Catalogue-2026.docx"',
+      'Content-Disposition': 'attachment; filename="' + file + '-Product-Catalogue-2026.docx"',
     },
   });
 }

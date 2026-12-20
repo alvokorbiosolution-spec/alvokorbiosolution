@@ -1,6 +1,8 @@
 'use client';
+import InquiryForm from '@/app/InquiryForm';
 
 import { useState } from 'react';
+
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -25,6 +27,7 @@ interface CategoryInfo {
 }
 
 interface TechArticleContentProps {
+  links: {cas:string;slug:string}[];
   article: Article;
   relatedArticles: Article[];
   categoryInfo?: CategoryInfo;
@@ -134,22 +137,15 @@ function getFAQItems(article: Article) {
   ];
 }
 
-export default function TechArticleContent({ article, relatedArticles, categoryInfo }: TechArticleContentProps) {
+export default function TechArticleContent({ links, article, relatedArticles, categoryInfo }: TechArticleContentProps) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
-
   const sections = getArticleSections(article);
   const faqItems = getFAQItems(article);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -164,7 +160,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
             <span>/</span>
             <span className="text-blue-200">{categoryInfo?.name}</span>
           </nav>
-          
+
           {/* Category & Meta */}
           <div className="flex items-center gap-4 mb-4">
             <span className="text-2xl">{categoryInfo?.icon}</span>
@@ -174,13 +170,13 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
             <span className="text-blue-400">|</span>
             <time className="text-blue-300" dateTime={article.date}>{article.date}</time>
           </div>
-          
+
           {/* H1 Title */}
           <h1 className="text-3xl md:text-4xl font-bold mb-4">{article.title}</h1>
-          
+
           {/* Excerpt (AI extracts this) */}
           <p className="text-xl text-blue-200 mb-6">{article.excerpt}</p>
-          
+
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
             {article.tags.map(tag => (
@@ -220,7 +216,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                   {section.title}
                 </h2>
                 <p className="text-gray-700 leading-relaxed mb-4">{section.content}</p>
-                
+
                 {/* Data Table (AI high-weight) */}
                 {section.hasTable && section.tableData && (
                   <div className="overflow-x-auto mb-6">
@@ -299,19 +295,26 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
               <section className="mb-8">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">Related Products</h2>
                 <p className="text-gray-700 mb-4">
-                  This article relates to the following products. Click to view detailed specifications and request samples.
+                  Use the CAS number to check a listing or ask our team to confirm availability.
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {article.relatedProducts.map(cas => (
-                    <Link 
+                  {article.relatedProducts.map(cas => {
+                    const matches = links.filter(p => p.cas === cas);
+                    if (matches.length !== 1) return (
+                      <a key={cas} className="bg-blue-50 rounded-lg p-4 text-blue-800" href={'mailto:info@alvokorbio.com?subject='+encodeURIComponent('Availability of CAS '+cas)}>
+                        CAS {cas} · Check availability by email
+                      </a>
+                    );
+                    return (
+                    <Link
                       key={cas}
-                      href={`/products/${cas}`}
+                      href={'/products/'+matches[0].slug}
                       className="bg-blue-50 border border-blue-200 rounded-lg p-4 hover:bg-blue-100 transition group"
                     >
                       <p className="text-blue-700 font-medium">CAS: {cas}</p>
                       <p className="text-blue-600 text-sm group-hover:underline">View Product Details →</p>
                     </Link>
-                  ))}
+                  );})}
                 </div>
               </section>
             )}
@@ -322,7 +325,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
               <p className="mb-6">Request complete package: COA, TDS, MSDS, REACH registration, HALAL/KOSHER certificates for {article.tags[0]}.</p>
               <div className="flex justify-center gap-4 flex-wrap">
                 <a href="#inquiry-form" className="bg-white text-green-600 px-8 py-3 rounded-lg font-medium hover:bg-green-50 transition">
-                  Submit Inquiry
+                  Prepare Inquiry
                 </a>
                 <Link href="/resources" className="bg-green-700 text-white px-8 py-3 rounded-lg font-medium hover:bg-green-800 transition">
                   Download Resources
@@ -362,8 +365,8 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
             {/* Inquiry Form */}
             <div id="inquiry-form" className="bg-gray-50 rounded-lg p-6 mb-6 sticky top-4">
               <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Inquiry</h3>
-              {!submitted ? (
-                <form onSubmit={handleSubmit} className="space-y-4">
+
+                <InquiryForm subject={article.title} className="space-y-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
                     <input
@@ -371,7 +374,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                       type="text"
                       required
                       className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                      value={formData.name}
+                      name="name" value={formData.name}
                       onChange={e => setFormData({...formData, name: e.target.value})}
                     />
                   </div>
@@ -382,7 +385,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                       type="email"
                       required
                       className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                      value={formData.email}
+                      name="email" value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
                     />
                   </div>
@@ -392,7 +395,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                       id="company"
                       type="text"
                       className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                      value={formData.company}
+                      name="company" value={formData.company}
                       onChange={e => setFormData({...formData, company: e.target.value})}
                     />
                   </div>
@@ -404,7 +407,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                       rows={4}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500 focus:border-transparent"
                       placeholder={`I'm interested in ${article.tags[0]} related products. Please send COA/TDS/MSDS documentation.`}
-                      value={formData.message}
+                      name="message" value={formData.message}
                       onChange={e => setFormData({...formData, message: e.target.value})}
                     />
                   </div>
@@ -412,21 +415,13 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                     type="submit"
                     className="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition"
                   >
-                    Send Inquiry
+                    Prepare Inquiry Email
                   </button>
-                </form>
-              ) : (
-                <div className="text-center py-8">
-                  <div className="text-green-600 text-5xl mb-4">✓</div>
-                  <p className="font-medium text-gray-900">Inquiry Submitted!</p>
-                  <p className="text-gray-600 mt-2">We'll respond within 24 hours.</p>
-                </div>
-              )}
-              
+                </InquiryForm>
               {/* WhatsApp */}
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-sm text-gray-600 mb-3">Prefer instant communication?</p>
-                <a 
+                <a
                   href="https://wa.me/8613918629532?text=I'm interested in ${article.tags[0]} products from Alvokorbiosolution."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -443,7 +438,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
               <h3 className="text-xl font-bold text-gray-900 mb-4">Related Articles</h3>
               <div className="space-y-4">
                 {relatedArticles.map(related => (
-                  <Link 
+                  <Link
                     key={related.id}
                     href={`/tech/${related.slug}`}
                     className="block bg-white rounded-lg p-4 hover:bg-blue-50 transition group"
@@ -453,7 +448,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
                   </Link>
                 ))}
               </div>
-              <Link 
+              <Link
                 href="/tech"
                 className="block text-center text-blue-600 hover:underline mt-4"
               >
@@ -478,7 +473,7 @@ export default function TechArticleContent({ article, relatedArticles, categoryI
               <p className="text-gray-500 text-sm mt-1">Specialized in rare sugar & bioactive raw materials technical R&D, 8+ years factory production experience, holding FSSC22000, HALAL, KOSHER full certification.</p>
             </div>
           </div>
-          
+
           {/* Update Info */}
           <div className="text-center text-gray-500 text-sm">
             <p>Published: {article.date} | Last Updated: {article.date}</p>

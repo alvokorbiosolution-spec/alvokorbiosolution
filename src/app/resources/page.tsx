@@ -1,10 +1,11 @@
 'use client';
+import InquiryForm from '@/app/InquiryForm';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { 
+import {
   FileText,
   Download,
   CheckCircle,
@@ -89,18 +90,10 @@ export default function ResourcesPage() {
     whatsapp: '',
     interest: '',
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // In real implementation, submit to API
-    setSubmitted(true);
-  };
-
   const resetForm = () => {
     setSelectedResource(null);
     setFormData({ email: '', company: '', quantity: '', whatsapp: '', interest: '' });
-    setSubmitted(false);
+
   };
 
   return (
@@ -126,7 +119,7 @@ export default function ResourcesPage() {
             <>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {downloadResources.map((resource) => (
-                  <Card 
+                  <Card
                     key={resource.id}
                     className={`border-0 shadow-lg hover:shadow-xl transition-all cursor-pointer ${resource.color} ${
                       resource.popular ? 'ring-2 ring-green-600' : ''
@@ -157,7 +150,7 @@ export default function ResourcesPage() {
                         <Mail className="w-4 h-4" />
                         <span>Required: {resource.fields.join(', ')}</span>
                       </div>
-                      <Button 
+                      <Button
                         className="w-full mt-4 bg-green-600 hover:bg-green-700"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -189,48 +182,25 @@ export default function ResourcesPage() {
             <div className="max-w-md mx-auto">
               <Card className="border-0 shadow-xl">
                 <CardContent className="p-8">
-                  {submitted ? (
-                    <div className="text-center">
-                      <CheckCircle className="w-16 h-16 mx-auto mb-6 text-green-600" />
-                      <h2 className="text-2xl font-medium text-gray-900 mb-4">
-                        Download Ready!
-                      </h2>
-                      <p className="text-gray-600 mb-6">
-                        Your download link has been sent to {formData.email}.
-                        Please check your inbox (and spam folder if needed).
-                      </p>
-                      <div className="space-y-4">
-                        <Button className="w-full bg-green-600 hover:bg-green-700" onClick={resetForm}>
-                          Download Another Resource
-                        </Button>
-                        <Button asChild variant="outline" className="w-full">
-                          <Link href="/products">
-                            Browse Products
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <>
                       <h2 className="text-xl font-medium text-gray-900 mb-4 text-center">
                         {downloadResources.find(r => r.id === selectedResource)?.title}
                       </h2>
                       <p className="text-sm text-gray-600 mb-6 text-center">
-                        Enter your details below to receive the download link.
+                        Send a request to confirm document availability.
                       </p>
 
-                      <form onSubmit={handleSubmit} className="space-y-4">
+                      <InquiryForm subject={'Request: '+selectedResource} className="space-y-4">
                         <div>
                           <label className="block text-sm text-gray-600 mb-2">
                             Email Address *
                           </label>
                           <div className="relative">
                             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                            <input 
+                            <input
                               type="email"
                               required
                               placeholder="your@email.com"
-                              value={formData.email}
+                              name="email" value={formData.email}
                               onChange={(e) => setFormData({...formData, email: e.target.value})}
                               className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                             />
@@ -245,11 +215,11 @@ export default function ResourcesPage() {
                             </label>
                             <div className="relative">
                               <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                              <input 
+                              <input
                                 type="text"
                                 required
                                 placeholder="Your company"
-                                value={formData.company}
+                                name="company" value={formData.company}
                                 onChange={(e) => setFormData({...formData, company: e.target.value})}
                                 className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               />
@@ -263,10 +233,10 @@ export default function ResourcesPage() {
                               <label className="block text-sm text-gray-600 mb-2">
                                 Estimated Quantity (kg)
                               </label>
-                              <input 
+                              <input
                                 type="text"
                                 placeholder="e.g., 10-50 kg"
-                                value={formData.quantity}
+                                name="quantity" value={formData.quantity}
                                 onChange={(e) => setFormData({...formData, quantity: e.target.value})}
                                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               />
@@ -277,11 +247,11 @@ export default function ResourcesPage() {
                               </label>
                               <div className="relative">
                                 <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                                <input 
+                                <input
                                   type="text"
                                   required
                                   placeholder="+86 xxx xxxx xxxx"
-                                  value={formData.whatsapp}
+                                  name="whatsapp" value={formData.whatsapp}
                                   onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
                                   className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                                 />
@@ -291,10 +261,10 @@ export default function ResourcesPage() {
                               <label className="block text-sm text-gray-600 mb-2">
                                 Products of Interest
                               </label>
-                              <input 
+                              <input
                                 type="text"
                                 placeholder="e.g., L-Ergothioneine, Squalane"
-                                value={formData.interest}
+                                name="interest" value={formData.interest}
                                 onChange={(e) => setFormData({...formData, interest: e.target.value})}
                                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               />
@@ -304,34 +274,17 @@ export default function ResourcesPage() {
 
                         <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 py-3">
                           <Download className="mr-2 h-5 w-5" />
-                          Get Download Link
+                          Prepare Request Email
                         </Button>
-                      </form>
+                      </InquiryForm>
 
-                      <button 
+                      <button
                         onClick={resetForm}
                         className="w-full mt-4 text-sm text-gray-500 hover:text-gray-700"
                       >
                         ← Back to resources
                       </button>
 
-                      {/* Trust elements */}
-                      <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t">
-                        <div className="flex items-center gap-1 text-xs text-gray-500">
-                          <ShieldCheck className="w-4 h-4" />
-                          Secure
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-gray-500">
-                          <CheckCircle className="w-4 h-4" />
-                          No spam
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-gray-500">
-                          <FileText className="w-4 h-4" />
-                          PDF format
-                        </div>
-                      </div>
-                    </>
-                  )}
                 </CardContent>
               </Card>
             </div>
@@ -345,7 +298,7 @@ export default function ResourcesPage() {
           <p className="text-gray-600 mb-4">
             Need immediate assistance? Chat with our team directly.
           </p>
-          <a 
+          <a
             href="https://wa.me/8613918629532?text=Hi, I'm interested in downloading your resources and learning more about your products."
             target="_blank"
             rel="noopener noreferrer"

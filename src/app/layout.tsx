@@ -1,3 +1,5 @@
+import MarketFrame from '@/components/layout/MarketFrame';
+import BuyerEvents from '@/components/BuyerEvents';
 import { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -79,15 +81,20 @@ export default async function RootLayout({
       <body className="antialiased">
         <NextIntlClientProvider messages={messages} locale={locale}>
           <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow pt-16">{children}</main>
-            <Footer />
+            <MarketFrame header={<Header />} footer={<>
+              <Footer />
+              <WhatsAppFloat phoneNumber="8613918629532" />
+              <ExitIntentPopup />
+            </>}>
+              {children}
+            </MarketFrame>
           </div>
-          <WhatsAppFloat phoneNumber="8613918629532" />
-          <ExitIntentPopup />
         </NextIntlClientProvider>
-        <ApolloTracker />
-        <GtmTracker />
+        <BuyerEvents />
+        {process.env.VERCEL_ENV === 'production' && <>
+          <ApolloTracker />
+          <GtmTracker />
+        </>}
       </body>
     </html>
   );

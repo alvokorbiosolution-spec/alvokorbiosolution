@@ -243,9 +243,9 @@ export default function UltiGlowPage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
-                  <a href="/api/catalogue-download">
+                  <a href="/api/catalogue-download?brand=ultiglow">
                     <Download className="mr-2 h-4 w-4" />
-                    Download Catalogue
+                    Download UltiGlow™ Catalogue
                   </a>
                 </Button>
               </div>
@@ -459,9 +459,9 @@ export default function UltiGlowPage() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-              <a href="/api/catalogue-download">
+              <a href="/api/catalogue-download?brand=ultiglow">
                 <Download className="mr-2 h-4 w-4" />
-                Download Catalogue
+                Download UltiGlow™ Catalogue
               </a>
             </Button>
           </div>

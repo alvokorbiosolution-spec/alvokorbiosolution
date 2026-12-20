@@ -15,6 +15,7 @@ export default function Header() {
     { name: t('home'), href: '/' },
     { name: t('about'), href: '/about' },
     { name: t('products'), href: '/catalogue' },
+    { name: "Colors", href: "/natural-colors" },
     { name: t('solutions'), href: '/solutions' },
     { name: t('blog'), href: '/blog' },
     { name: t('contact'), href: '/contact' },
@@ -39,7 +40,7 @@ export default function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-x-8">
+          <div className="hidden md:flex md:items-center md:gap-x-4 lg:gap-x-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
