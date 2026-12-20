@@ -33,6 +33,14 @@ for folder in ["assets", "public", "src/data/blog-content.ts", "src/data/blog-ar
     def entries(root):
         return set(git(root, "ls-tree", "-r", "HEAD", "--", folder).splitlines())
     before, after = entries(restore), entries(candidate)
+    if folder == "public":
+        for name in ("Alvokor-Bio-Source-Code.txt", "Alvokor-Bio-User-Manual.md"):
+            original = git(restore, "rev-parse", "HEAD:public/" + name)
+            require(git(candidate, "rev-parse", "HEAD:assets/internal/" + name) == original,
+                    "Changed internal document")
+            require(not git(candidate, "ls-tree", "HEAD", "public/" + name), "Public copy remains")
+            before = {entry for entry in before if not entry.endswith("public/" + name)}
+        print("Verified 2 relocated documents")
     require(before and before <= after, "Missing or changed original files: " + folder)
     print(folder, len(before), "unchanged,", len(after - before), "added")
 
