@@ -1,18 +1,18 @@
 {
-  "total": 728,
+  "total": 727,
   "categories": {
-    "Cosmetic Ingredients": 56,
-    "Food Ingredients": 393,
+    "Cosmetic Ingredients": 55,
+    "Food Ingredients": 391,
     "Food Enzymes": 24,
-    "Nutrition Ingredients": 83,
-    "Natural Colors": 34,
+    "Nutrition Ingredients": 80,
+    "Natural Colors": 33,
     "Vitamins": 25,
     "Pharmaceutical Ingredients": 12,
-    "Amino Acids": 22,
+    "Amino Acids": 24,
     "Sweeteners": 32,
-    "Feed Ingredients": 21,
+    "Feed Ingredients": 23,
+    "Minerals": 3,
     "Botanical Extracts": 22,
-    "Minerals": 1,
     "Bio-Based Materials": 3
   },
   "products": [
@@ -277,7 +277,7 @@
       "slug": "phosphatidylserine-ps",
       "name": "Phosphatidylserine (PS)",
       "inci_name": "Phosphatidylserine",
-      "cas": "51446-62-9",
+      "cas": "8002-43-5",
       "group": "Nutritional Enhancer(c2111)",
       "category": "Nutrition Ingredients",
       "grade": "Food Grade",
@@ -347,16 +347,19 @@
       "source": "Alvokor focused ingredient catalogue",
       "data_status": "Supplier documents and availability to confirm",
       "catalogue_volumes": [
-        "Volume 1"
+        "Volume 1",
+        "Volume 3"
       ],
       "catalogue_grade_options": [
-        "2%/5% oleoresin; 10% water-soluble powder"
+        "2%/5% oleoresin; 10% water-soluble powder",
+        "Esterified/free all-levo; 2-10% preparations"
       ],
       "catalogue_moq_options": [
         "1 kg"
       ],
       "applications": [
-        "Natural Colors"
+        "Natural Colors",
+        "Cosmetic Ingredients"
       ]
     },
     {
@@ -434,7 +437,7 @@
       "inci_name": "5-HTP",
       "cas": "56-69-9",
       "group": "Nutritional Enhancer(c2111)",
-      "category": "Cosmetic Ingredients",
+      "category": "Nutrition Ingredients",
       "grade": "Cosmetic Grade",
       "purity": "",
       "packages": "25kg/Drum",
@@ -469,7 +472,7 @@
       "inci_name": "Melatonin",
       "cas": "73-31-4",
       "group": "Nutritional Enhancer(c2111)",
-      "category": "Cosmetic Ingredients",
+      "category": "Nutrition Ingredients",
       "grade": "Cosmetic Grade",
       "purity": "",
       "packages": "25kg/Drum",
@@ -494,40 +497,6 @@
       ],
       "applications": [
         "Nutrition Ingredients"
-      ]
-    },
-    {
-      "id": 17,
-      "slug": "astaxanthin-vdk-asta",
-      "name": "Astaxanthin",
-      "inci_name": "Astaxanthin",
-      "cas": "472-61-7",
-      "group": "Natural Pigment(c2411)",
-      "category": "Natural Colors",
-      "grade": "Food Grade",
-      "purity": "≥98%",
-      "packages": "20kg/Drum",
-      "certificates": [
-        "COA",
-        "MSDS",
-        "HALAL"
-      ],
-      "appearance_type": "Powder",
-      "app_scenario": "food",
-      "shelf_life": "24 months",
-      "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm",
-      "catalogue_volumes": [
-        "Volume 3"
-      ],
-      "catalogue_grade_options": [
-        "Esterified/free all-levo; 2-10% preparations"
-      ],
-      "catalogue_moq_options": [
-        "1 kg"
-      ],
-      "applications": [
-        "Cosmetic Ingredients"
       ]
     },
     {
@@ -869,7 +838,7 @@
     {
       "id": 29,
       "slug": "acetyl-hexapeptide-8-zpcwrinklend008s",
-      "name": "Acetyl Hexapeptide-8 (ZPCWrinklend008S)",
+      "name": "Acetyl Hexapeptide-8",
       "inci_name": "Acetyl Hexapeptide-8",
       "cas": "616204-22-9",
       "group": "Cosmetic Raw Material",
@@ -903,7 +872,7 @@
     {
       "id": 30,
       "slug": "mellitin-zpcwrinklend018s",
-      "name": "Mellitin (ZPCWrinklend018S)",
+      "name": "Mellitin",
       "inci_name": "Mellitin",
       "cas": "20449-79-0",
       "group": "Cosmetic Raw Material",
@@ -1457,7 +1426,7 @@
     {
       "id": 52,
       "slug": "xanthan-gum-ziboxan",
-      "name": "Xanthan Gum (Ziboxan)",
+      "name": "Xanthan Gum",
       "inci_name": "Xanthan Gum",
       "cas": "11138-66-2",
       "group": "Food Additive(c2111)",
@@ -1640,7 +1609,7 @@
     {
       "id": 60,
       "slug": "ceramide-50-ceramicro-np",
-      "name": "Ceramide 50 (CeraMicro NP)",
+      "name": "Ceramide 50",
       "inci_name": "Ceramide 50",
       "cas": "100403-19-8",
       "group": "Cosmetic Raw Material",
@@ -1803,7 +1772,7 @@
       "inci_name": "L-Carnosine",
       "cas": "305-84-0",
       "group": "Nutritional Enhancer(c2111)",
-      "category": "Nutrition Ingredients",
+      "category": "Cosmetic Ingredients",
       "grade": "Food Grade",
       "purity": "",
       "packages": "1kg/Bag",
@@ -3507,7 +3476,7 @@
       "inci_name": "",
       "cas": "",
       "group": "Nutritional Enhancer",
-      "category": "Nutrition Ingredients",
+      "category": "Amino Acids",
       "grade": "Food Grade",
       "purity": "",
       "packages": "25kg/Drum",
@@ -4219,7 +4188,7 @@
       "inci_name": "",
       "cas": "",
       "group": "Nutritional Enhancer",
-      "category": "Nutrition Ingredients",
+      "category": "Feed Ingredients",
       "grade": "Food Grade",
       "purity": "",
       "packages": "20kg/Carton",
@@ -4371,7 +4340,7 @@
       "inci_name": "",
       "cas": "",
       "group": "Nutritional Enhancer",
-      "category": "Nutrition Ingredients",
+      "category": "Amino Acids",
       "grade": "Food Grade",
       "purity": "",
       "packages": "25kg/Drum",
@@ -4443,7 +4412,7 @@
       "inci_name": "",
       "cas": "",
       "group": "Nutritional Enhancer",
-      "category": "Nutrition Ingredients",
+      "category": "Feed Ingredients",
       "grade": "Food Grade",
       "purity": "",
       "packages": "20kg/Drum",
@@ -6858,7 +6827,7 @@
       "slug": "vitamin-c-ascorbic-acid",
       "name": "Vitamin C (Ascorbic Acid)",
       "inci_name": "",
-      "cas": "",
+      "cas": "50-81-7",
       "group": "Vitamin",
       "category": "Vitamins",
       "grade": "Food Grade",
@@ -8296,7 +8265,7 @@
       "inci_name": "",
       "cas": "7779-25-1",
       "group": "Food Additive",
-      "category": "Food Ingredients",
+      "category": "Minerals",
       "grade": "Food Grade",
       "purity": "",
       "packages": "25kg/Drum",
@@ -8468,7 +8437,7 @@
       "inci_name": "",
       "cas": "4468-02-4",
       "group": "Food Additive",
-      "category": "Food Ingredients",
+      "category": "Minerals",
       "grade": "Food Grade",
       "purity": "",
       "packages": "25kg/Drum",
