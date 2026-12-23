@@ -68,6 +68,23 @@
       "status": "Confirm origin and batch documents"
     },
     {
+      "name": "Anti-Hair Loss Scalp Complex",
+      "type": "Hair and scalp formulation package",
+      "actives": [
+        "Biotinoyl tripeptide-1",
+        "Acetyl tetrapeptide-3",
+        "Caffeine",
+        "Zinc proteinate"
+      ],
+      "format": "Leave-on tonic or shampoo additive",
+      "support": [
+        "Starting formula",
+        "Dosage table",
+        "Vehicle recommendation"
+      ],
+      "status": "Confirm cosmetic compliance, claim substantiation and destination-market requirements"
+    },
+    {
       "name": "Scalp Soothing Complex",
       "type": "Hair and scalp formulation package",
       "actives": [
