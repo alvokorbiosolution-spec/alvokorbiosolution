@@ -19,8 +19,8 @@ const contactInfo = [
   {
     icon: MapPin,
     title: 'Address',
-    content: 'Room 207-2, No. 20 Jiafeng Road',
-    subContent: 'Shanghai Free Trade Zone, Pudong District, Shanghai, China',
+    content: 'Shanghai, China',
+    subContent: 'Full office address available on request',
   },
   {
     icon: Mail,
