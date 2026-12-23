@@ -17,7 +17,7 @@ const categoryCount = catalog.products.reduce<Record<string, number>>((acc, prod
 
 export default function HomePage() {
   return (
-    <main className="pt-[76px]">
+    <main>
       <section className="relative isolate min-h-[620px] overflow-hidden bg-[#343A32] md:min-h-[700px]">
         <Image src="/hero-lab.jpeg" alt="Laboratory environment for ingredient research and quality evaluation" fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#202720]/90 via-[#283027]/70 to-[#283027]/20" />
