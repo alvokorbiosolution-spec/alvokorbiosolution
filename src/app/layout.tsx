@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     template: '%s | Alvokor Biotechnology',
   },
   description:
-    'Shanghai Alvokor Biotechnology Co., Ltd. - Leading provider of sustainable biosynthesis solutions for pharmaceuticals, cosmetics, food nutrition, and agriculture.',
+    'Shanghai Alvokor Biotechnology Co., Ltd. - B2B ingredient sourcing and supply coordination for cosmetics, food, nutrition and specialty applications.',
   keywords: [
     'Alvokor Biotechnology',
     'Biosynthesis',
     'Biotechnology',
     'Shanghai Biotechnology',
-    'Pharmaceutical Biosynthesis',
-    'Cosmetic Biosynthesis',
-    'Sustainable Agriculture',
-    'Bio-based Products',
-    'Green Chemistry',
+    'Natural Color Ingredients',
+    'Cosmetic Raw Materials',
+    'Food Ingredients',
+    'Nutrition Ingredients',
+    'B2B Ingredient Sourcing',
   ],
   authors: [{ name: 'Alvokor Biotechnology' }],
   creator: 'Shanghai Alvokor Biotechnology Co., Ltd.',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Alvokor Biotechnology | Sustainable Biosynthesis Solutions',
     description:
-      'Leading provider of sustainable biosynthesis solutions for pharmaceuticals, cosmetics, food, and agriculture.',
+      'B2B ingredient sourcing and supply coordination for cosmetics, food, nutrition and specialty applications.',
     locale: 'en_US',
     type: 'website',
     siteName: 'Alvokor Biotechnology',
