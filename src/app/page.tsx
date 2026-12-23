@@ -5,8 +5,8 @@ import catalog from '@/data/public-catalog';
 
 const categoryCards = [
   { title: 'Natural Colors', description: 'Pigment ingredients, color systems and application-oriented sourcing.', href: '/natural-colors', image: '/product-botanicals.jpg', count: 'Natural color range' },
-  { title: 'Cosmetic Ingredients', description: 'Functional actives, emollients, peptides and specialty ingredients.', href: '/products?category=Cosmetic%20Ingredients', image: '/cosmetic-ingredients.jpeg', count: 'Personal care' },
-  { title: 'Food & Nutrition', description: 'Food ingredients, nutritional enhancers, amino acids and sweeteners.', href: '/products?category=Food%20Ingredients', image: '/category-sugars.jpg', count: 'Food-grade sourcing' },
+  { title: 'Cosmetic Ingredients', description: 'Functional actives, emollients, peptides and specialty ingredients.', href: '/products', image: '/cosmetic-ingredients.jpeg', count: 'Personal care' },
+  { title: 'Food & Nutrition', description: 'Food ingredients, nutritional enhancers, amino acids and sweeteners.', href: '/products', image: '/category-sugars.jpg', count: 'Food-grade sourcing' },
   { title: 'Specialty Ingredients', description: 'Enzymes, feed ingredients and selected pharmaceutical materials.', href: '/products', image: '/fermentation-tech.jpeg', count: 'Technical sourcing' },
 ];
 
