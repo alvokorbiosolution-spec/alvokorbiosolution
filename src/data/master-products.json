@@ -103,7 +103,8 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 4,
@@ -125,7 +126,7 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm",
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
       "catalogue_volumes": [
         "Volume 3"
       ],
@@ -137,7 +138,8 @@
       ],
       "applications": [
         "Cosmetic Ingredients"
-      ]
+      ],
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 5,
