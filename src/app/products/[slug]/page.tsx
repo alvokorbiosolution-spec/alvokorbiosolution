@@ -18,6 +18,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     ['Appearance', product.appearance_type],
     ['Packaging', product.packages],
     ['Shelf life', product.shelf_life],
+    ['Indicative MOQ', product.catalogue_moq_options?.join(' / ') || product.packages],
+    ['Catalogue grade options', product.catalogue_grade_options?.join(' · ')],
+    ['Catalogue volumes', product.catalogue_volumes?.join(' · ')],
   ].filter(([, value]) => Boolean(value));
 
   return <main className="bg-[#F7F8F6]">
@@ -35,7 +38,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.2fr_.8fr] md:px-8 md:py-14">
       <div className="space-y-7">
         <section className="overflow-hidden rounded-lg border border-[#E0E4DC] bg-white">
-          <div className="border-b border-[#E8EBE5] px-6 py-5"><h2 className="text-lg font-semibold text-[#333333]">Product information</h2><p className="mt-1 text-xs text-[#8A8F84]">Catalogue fields retained from available source records</p></div>
+          <div className="border-b border-[#E8EBE5] px-6 py-5"><h2 className="text-lg font-semibold text-[#333333]">Product information</h2><p className="mt-1 text-xs text-[#8A8F84]">2027 catalogue grade options and indicative MOQ, where listed</p></div>
           <dl className="grid gap-px bg-[#E8EBE5] sm:grid-cols-2">{specs.map(([label, value]) => <div key={label} className="bg-white px-6 py-4"><dt className="text-xs text-[#92978D]">{label}</dt><dd className="mt-1 text-sm font-medium text-[#3F443D]">{value}</dd></div>)}</dl>
         </section>
         {product.certificates?.length > 0 && <section className="rounded-lg border border-[#E0E4DC] bg-white p-6"><h2 className="text-lg font-semibold text-[#333333]">Documents listed in source record</h2><p className="mt-2 text-xs leading-6 text-[#8A8F84]">These are document labels recorded in the catalogue, not a confirmation of current validity or applicability to your market.</p><div className="mt-4 flex flex-wrap gap-2">{product.certificates.map((item) => <span key={item} className="inline-flex items-center gap-2 rounded-sm bg-[#EEF3E8] px-3 py-2 text-xs font-medium text-[#617B4A]"><FileText className="h-3.5 w-3.5" />{item}</span>)}</div></section>}
