@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ElementType } from 'react';
 import packages from '@/data/formulation-packages.json';
 import { ArrowUpRight, Beaker, ClipboardCheck, FlaskConical, PawPrint, Palette, Sparkles } from 'lucide-react';
 
@@ -7,7 +8,7 @@ export const metadata = {
   description: 'B2B formulation packages, pet nutrition premixes, colour matching, stability screening and technical documentation support.',
 };
 
-const icons: Record<string, React.ElementType> = {
+const icons: Record<string, ElementType> = {
   'Skin care formulation package': Sparkles,
   'Hair and scalp formulation package': Sparkles,
   'Oral beauty and nutrition blend': Beaker,
