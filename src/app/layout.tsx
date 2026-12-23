@@ -15,7 +15,7 @@ import { cookies, headers } from 'next/headers';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Alvokor Biotechnology | Sustainable Biosynthesis Solutions',
+    default: 'Alvokor Biotechnology | B2B Ingredient Sourcing',
     template: '%s | Alvokor Biotechnology',
   },
   description:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
   },
   openGraph: {
-    title: 'Alvokor Biotechnology | Sustainable Biosynthesis Solutions',
+    title: 'Alvokor Biotechnology | B2B Ingredient Sourcing',
     description:
       'B2B ingredient sourcing and supply coordination for cosmetics, food, nutrition and specialty applications.',
     locale: 'en_US',
