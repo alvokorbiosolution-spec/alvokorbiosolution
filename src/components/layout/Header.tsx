@@ -3,100 +3,33 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+
+const navigation = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Ingredients', href: '/products' },
+  { name: 'Natural Colors', href: '/natural-colors' },
+  { name: 'Solutions', href: '/solutions' },
+  { name: 'Insights', href: '/blog' },
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const t = useTranslations('nav');
-
-  const navigation = [
-    { name: t('home'), href: '/' },
-    { name: t('about'), href: '/about' },
-    { name: t('products'), href: '/catalogue' },
-    { name: "Colors", href: "/natural-colors" },
-    { name: t('solutions'), href: '/solutions' },
-    { name: t('blog'), href: '/blog' },
-    { name: t('contact'), href: '/contact' },
-  ];
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#A1BA80]/10">
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Top">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/" className="group">
-              <div className="w-14 h-14 relative flex-shrink-0 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
-                <Image
-                  src="/logo.jpg"
-                  alt="Alvokor Biotechnology"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-x-4 lg:gap-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-[#333333] hover:text-[#A1BA80] transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#A1BA80] after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:flex md:items-center md:gap-x-4">
-            <Button asChild className="transition-all duration-300 hover:scale-105 hover:shadow-lg" style={{ backgroundColor: '#A1BA80' }}>
-              <Link href="/contact">{t('getInTouch')}</Link>
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center p-2 text-gray-700"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <span className="sr-only">Open menu</span>
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            )}
-          </button>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E6E9E2] bg-white/95 backdrop-blur-md">
+      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Main navigation">
+        <Link href="/" className="flex items-center gap-3" aria-label="Alvokor home">
+          <span className="relative block h-12 w-12 shrink-0"><Image src="/logo.jpg" alt="Alvokor" fill priority sizes="48px" className="object-contain" /></span>
+          <span className="hidden sm:block"><span className="block text-[17px] font-semibold tracking-[0.12em] text-[#333333]">ALVOKOR</span><span className="mt-0.5 block text-[9px] uppercase tracking-[0.2em] text-[#8B9284]">Biosolution</span></span>
+        </Link>
+        <div className="hidden items-center gap-7 lg:flex">
+          {navigation.map((item) => <Link key={item.href} href={item.href} className="text-[13px] font-medium text-[#4C5149] transition hover:text-[#718B58]">{item.name}</Link>)}
         </div>
-
-        {/* Mobile menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 py-4">
-            <div className="space-y-2">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <div className="flex items-center gap-2 pt-2">
-                <Button asChild className="flex-1" style={{ backgroundColor: '#A1BA80' }}>
-                  <Link href="/contact">{t('getInTouch')}</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
+        <Link href="/contact" className="hidden items-center gap-2 rounded-md bg-[#A1BA80] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#879F68] lg:inline-flex">Request a quote <ArrowUpRight className="h-4 w-4" /></Link>
+        <button type="button" className="inline-flex items-center justify-center rounded-md p-2 text-[#333333] lg:hidden" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
       </nav>
+      {mobileMenuOpen && <div className="border-t border-[#E6E9E2] bg-white px-5 py-4 shadow-lg lg:hidden"><div className="mx-auto max-w-7xl space-y-1">{navigation.map((item) => <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="block rounded-md px-3 py-3 text-sm font-medium text-[#454A42] hover:bg-[#F3F5F0]">{item.name}</Link>)}<Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-md bg-[#A1BA80] px-4 py-3 text-sm font-semibold text-white">Request a quote <ArrowUpRight className="h-4 w-4" /></Link></div></div>}
     </header>
   );
 }
