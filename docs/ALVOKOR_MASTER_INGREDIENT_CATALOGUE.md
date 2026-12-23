@@ -6,7 +6,7 @@ Internal review edition, reconciled from two existing ingredient datasets. Listi
 
 - Focused catalogue source records: 112
 - Legacy comprehensive catalogue source records: 564
-- Duplicate product names reconciled: 27
+- Duplicate product names reconciled: 30 (24 cross-catalogue matches plus 3 repeated names in each source)
 - Explicitly excluded from public promotion: Pro-Xylane, Tirzepatide
 - Master ingredient records: 644
 - Separate UltiWell / UltiGlow formula-name records: 114 (not mixed into ingredient raw materials)
