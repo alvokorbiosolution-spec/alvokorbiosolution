@@ -6,22 +6,6 @@ import { Search, ArrowUpRight, SlidersHorizontal, PackageSearch } from 'lucide-r
 import type { PublicProduct } from '@/data/public-catalog';
 
 const PAGE_SIZE = 24;
-const categories = [
-  'Natural Colors',
-  'Botanical Extracts',
-  'Cosmetic Ingredients',
-  'Food Ingredients',
-  'Nutrition Ingredients',
-  'Amino Acids',
-  'Sweeteners',
-  'Vitamins',
-  'Food Enzymes',
-  'Feed Ingredients',
-  'Minerals',
-  'Bio-Based Materials',
-  'Pharmaceutical Ingredients',
-];
-
 const gradeLabel = (value: string) => value || 'Grade on request';
 
 export default function Catalog({ products }: { products: PublicProduct[] }) {
