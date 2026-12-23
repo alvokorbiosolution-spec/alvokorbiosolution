@@ -1,16 +1,19 @@
 {
-  "total": 644,
+  "total": 729,
   "categories": {
-    "Cosmetic Ingredients": 36,
+    "Cosmetic Ingredients": 57,
     "Food Ingredients": 393,
     "Food Enzymes": 24,
-    "Nutrition Ingredients": 79,
-    "Natural Colors": 20,
-    "Vitamins": 23,
+    "Nutrition Ingredients": 83,
+    "Natural Colors": 34,
+    "Vitamins": 25,
     "Pharmaceutical Ingredients": 12,
     "Amino Acids": 22,
     "Sweeteners": 32,
-    "Feed Ingredients": 3
+    "Feed Ingredients": 21,
+    "Botanical Extracts": 22,
+    "Minerals": 1,
+    "Bio-Based Materials": 3
   },
   "products": [
     {
@@ -33,7 +36,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 2,
@@ -55,7 +70,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥99%, olive or sugarcane derived"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 3,
@@ -98,7 +125,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 5,
@@ -121,7 +160,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 6,
@@ -207,7 +258,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
     },
     {
       "id": 10,
@@ -228,7 +291,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥50% (soy or sunflower)"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
     },
     {
       "id": 11,
@@ -270,7 +345,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "2%/5% oleoresin; 10% water-soluble powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
     },
     {
       "id": 13,
@@ -291,7 +378,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "1%/10% oil suspension; 10% water-soluble powder; 96% crystal"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
     },
     {
       "id": 14,
@@ -314,7 +413,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, whiteness ≥90"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 15,
@@ -337,7 +448,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥98% USP"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
     },
     {
       "id": 16,
@@ -359,7 +482,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "Synthesis grade, ≥99%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
     },
     {
       "id": 17,
@@ -381,7 +516,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "Esterified/free all-levo; 2-10% preparations"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 18,
@@ -425,7 +572,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "10% beadlet and oil suspension"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
     },
     {
       "id": 20,
@@ -491,7 +650,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, water-soluble"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 23,
@@ -515,7 +686,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥99% feed grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
     },
     {
       "id": 24,
@@ -539,7 +722,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 25,
@@ -586,7 +781,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "Oligo ≤10 kDa; low 10-100; mid 100-1500; high ≥1500 kDa"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 27,
@@ -609,7 +816,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, fermentation"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 28,
@@ -632,7 +851,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥1%, fermentation (Bacillus subtilis natto)"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Vitamins"
+      ]
     },
     {
       "id": 29,
@@ -654,7 +885,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98% powder; 0.05% solution"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 30,
@@ -717,7 +960,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 33,
@@ -738,7 +993,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 34,
@@ -780,7 +1047,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 36,
@@ -801,7 +1080,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 37,
@@ -1014,7 +1305,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "Four molecular weight bands"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 47,
@@ -1080,7 +1383,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "FCC and industrial; 80-200 mesh"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Food Ingredients"
+      ]
     },
     {
       "id": 50,
@@ -1102,7 +1417,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥99% food grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Food Ingredients"
+      ]
     },
     {
       "id": 51,
@@ -1169,7 +1496,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "Food preservative grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Food Ingredients"
+      ]
     },
     {
       "id": 54,
@@ -1337,7 +1676,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 62,
@@ -1463,7 +1814,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 68,
@@ -1484,7 +1847,19 @@
       "app_scenario": "cosmetic",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥99%, fermentation route"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
     },
     {
       "id": 69,
@@ -1527,7 +1902,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm"
+      "data_status": "Purity to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "Food grade, ≥99.5%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Sweeteners"
+      ]
     },
     {
       "id": 71,
@@ -1949,7 +2336,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥20,000 FU/g"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
     },
     {
       "id": 91,
@@ -1972,7 +2371,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "70%/80% beta-1,3/1,6 glucan"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
     },
     {
       "id": 92,
@@ -2126,7 +2537,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "High-acyl and low-acyl"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Food Ingredients"
+      ]
     },
     {
       "id": 99,
@@ -2170,7 +2593,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "Industrial grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Food Ingredients"
+      ]
     },
     {
       "id": 101,
@@ -2192,7 +2627,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "Feed grade, ≥98.5%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 102,
@@ -2236,7 +2683,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "Feed grade, ≥98%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
     },
     {
       "id": 104,
@@ -2259,7 +2718,19 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Supplier documents and availability to confirm"
+      "data_status": "Supplier documents and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 105,
@@ -3046,7 +3517,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥99% food/feed grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 144,
@@ -3746,7 +4229,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "Food grade, ≥60% protein"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
     },
     {
       "id": 179,
@@ -3886,7 +4381,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥98%; tartrate form available"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 186,
@@ -3946,7 +4453,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥90%/95% (bovine or avian)"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
     },
     {
       "id": 189,
@@ -5746,7 +6265,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 279,
@@ -5766,7 +6297,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥98% food grade"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Amino Acids"
+      ]
     },
     {
       "id": 280,
@@ -6326,7 +6869,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "99.5% USP/FCC"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Vitamins"
+      ]
     },
     {
       "id": 308,
@@ -7326,7 +7881,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "10-15% water-soluble powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
     },
     {
       "id": 358,
@@ -7466,7 +8033,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "95% curcumin powder; 5-10% liquid oleoresin"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
     },
     {
       "id": 365,
@@ -7726,7 +8305,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "USP, 16% magnesium"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Minerals"
+      ]
     },
     {
       "id": 378,
@@ -7886,7 +8477,19 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "CAS / assay / documents to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "USP, 14.3% zinc"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Minerals"
+      ]
     },
     {
       "id": 386,
@@ -13067,6 +13670,2556 @@
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
       "data_status": "CAS / assay / documents to confirm"
+    },
+    {
+      "id": 645,
+      "slug": "lycopene-e160d",
+      "name": "Lycopene (E160d)",
+      "inci_name": "",
+      "cas": "502-65-0",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "5%/10% oil suspension; 10% water-soluble powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "5%/10% oil suspension; 10% water-soluble powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 646,
+      "slug": "beta-apo-8-carotenal-e160e",
+      "name": "Beta-Apo-8'-Carotenal (E160e)",
+      "inci_name": "",
+      "cas": "1109-11-1",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "10% oil suspension",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "10% oil suspension"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 647,
+      "slug": "black-carrot-concentrate-e163",
+      "name": "Black Carrot Concentrate (E163)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Liquid pH 2-4; 10-25% anthocyanins",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Liquid pH 2-4; 10-25% anthocyanins"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 648,
+      "slug": "elderberry-extract-e163",
+      "name": "Elderberry Extract (E163)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Spray-dried powder; 10-25% anthocyanins",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Spray-dried powder; 10-25% anthocyanins"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 649,
+      "slug": "red-cabbage-extract-e163",
+      "name": "Red Cabbage Extract (E163)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Liquid and powder; colour value on COA",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Liquid and powder; colour value on COA"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 650,
+      "slug": "hibiscus-extract-e163",
+      "name": "Hibiscus Extract (E163)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Spray-dried powder; 5-15% anthocyanins",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Spray-dried powder; 5-15% anthocyanins"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 651,
+      "slug": "beetroot-red-betanin-e162",
+      "name": "Beetroot Red (Betanin, E162)",
+      "inci_name": "",
+      "cas": "7659-95-2",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Liquid 0.5-1% betanin; powder 0.3-0.5%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Liquid 0.5-1% betanin; powder 0.3-0.5%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 652,
+      "slug": "paprika-oleoresin-e160c",
+      "name": "Paprika Oleoresin (E160c)",
+      "inci_name": "",
+      "cas": "465-42-9",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "10,000-40,000 colour units; oil-soluble",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "10,000-40,000 colour units; oil-soluble"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 653,
+      "slug": "annatto-extract-e160b",
+      "name": "Annatto Extract (E160b)",
+      "inci_name": "",
+      "cas": "6983-79-5",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Oil-soluble bixin 1-5%; water-soluble norbixin",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Oil-soluble bixin 1-5%; water-soluble norbixin"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 654,
+      "slug": "carmine-cochineal-e120",
+      "name": "Carmine / Cochineal (E120)",
+      "inci_name": "",
+      "cas": "1260-17-9",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "50-60% carminic acid powder; 2-5% liquid",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "50-60% carminic acid powder; 2-5% liquid"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 655,
+      "slug": "spirulina-extract-phycocyanin",
+      "name": "Spirulina Extract (Phycocyanin)",
+      "inci_name": "",
+      "cas": "11016-15-2",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "20-40% phycocyanin; food grade",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "20-40% phycocyanin; food grade"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 656,
+      "slug": "chlorophyll-e140",
+      "name": "Chlorophyll (E140)",
+      "inci_name": "",
+      "cas": "1406-65-1",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Oil-soluble paste; colour value on COA",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Oil-soluble paste; colour value on COA"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 657,
+      "slug": "caramel-colour-class-i-e150a",
+      "name": "Caramel Colour Class I (E150a)",
+      "inci_name": "",
+      "cas": "8028-89-5",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Liquid; 20-40% solids",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Liquid; 20-40% solids"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 658,
+      "slug": "caramel-colour-class-iv-e150d",
+      "name": "Caramel Colour Class IV (E150d)",
+      "inci_name": "",
+      "cas": "8028-89-5",
+      "group": "Natural Colors",
+      "category": "Natural Colors",
+      "grade": "Liquid; 20-40% solids",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "natural colors",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 1"
+      ],
+      "catalogue_grade_options": [
+        "Liquid; 20-40% solids"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Natural Colors"
+      ]
+    },
+    {
+      "id": 659,
+      "slug": "green-tea-extract-egcg",
+      "name": "Green Tea Extract (EGCG)",
+      "inci_name": "",
+      "cas": "989-51-5",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "50%/98% EGCG; 98% total polyphenols",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "50%/98% EGCG; 98% total polyphenols"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 660,
+      "slug": "rosemary-extract-carnosic-acid",
+      "name": "Rosemary Extract (Carnosic Acid)",
+      "inci_name": "",
+      "cas": "20283-92-5",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "5%/20%/60% carnosic acid",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "5%/20%/60% carnosic acid"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 661,
+      "slug": "grape-seed-extract-opc",
+      "name": "Grape Seed Extract (OPC)",
+      "inci_name": "",
+      "cas": "84929-27-1",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "95% OPC; 95% total polyphenols",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "95% OPC; 95% total polyphenols"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 662,
+      "slug": "olive-leaf-extract-oleuropein",
+      "name": "Olive Leaf Extract (Oleuropein)",
+      "inci_name": "",
+      "cas": "32619-42-4",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "20%/40% oleuropein",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "20%/40% oleuropein"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 663,
+      "slug": "pomegranate-extract-punicalagins",
+      "name": "Pomegranate Extract (Punicalagins)",
+      "inci_name": "",
+      "cas": "65995-63-3",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "40% punicalagins (HPLC)",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "40% punicalagins (HPLC)"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 664,
+      "slug": "citrus-bioflavonoids-hesperidin",
+      "name": "Citrus Bioflavonoids (Hesperidin)",
+      "inci_name": "",
+      "cas": "520-26-3",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "90% hesperidin; 40% diosmin on request",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "90% hesperidin; 40% diosmin on request"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 665,
+      "slug": "ashwagandha-extract-withanolides",
+      "name": "Ashwagandha Extract (Withanolides)",
+      "inci_name": "",
+      "cas": "5119-48-2",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "2.5%/5%/10% withanolides; root only",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "2.5%/5%/10% withanolides; root only"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 666,
+      "slug": "panax-ginseng-extract-ginsenosides",
+      "name": "Panax Ginseng Extract (Ginsenosides)",
+      "inci_name": "",
+      "cas": "22427-39-0",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "80% total ginsenosides; 10:1",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "80% total ginsenosides; 10:1"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 667,
+      "slug": "rhodiola-rosea-extract",
+      "name": "Rhodiola Rosea Extract",
+      "inci_name": "",
+      "cas": "",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "3% rosavins and 1% salidroside; 5:1",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "3% rosavins and 1% salidroside; 5:1"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 668,
+      "slug": "boswellia-serrata-extract-akba",
+      "name": "Boswellia Serrata Extract (AKBA)",
+      "inci_name": "",
+      "cas": "67416-61-9",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "30%/65% AKBA",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "30%/65% AKBA"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 669,
+      "slug": "milk-thistle-extract-silymarin",
+      "name": "Milk Thistle Extract (Silymarin)",
+      "inci_name": "",
+      "cas": "65666-07-1",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "80% silymarin; 30% silybin on request",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "80% silymarin; 30% silybin on request"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 670,
+      "slug": "saw-palmetto-extract",
+      "name": "Saw Palmetto Extract",
+      "inci_name": "",
+      "cas": "84604-15-9",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "25%/45% total fatty acids",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "25%/45% total fatty acids"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 671,
+      "slug": "licorice-root-extract-glycyrrhizic-acid",
+      "name": "Licorice Root Extract (Glycyrrhizic Acid)",
+      "inci_name": "",
+      "cas": "1405-86-3",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "10%/40%/98% glycyrrhizic acid",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "10%/40%/98% glycyrrhizic acid"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 672,
+      "slug": "ginger-extract-gingerols",
+      "name": "Ginger Extract (Gingerols)",
+      "inci_name": "",
+      "cas": "84696-15-1",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "5% gingerols; 10:1",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "5% gingerols; 10:1"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 673,
+      "slug": "chamomile-extract-apigenin",
+      "name": "Chamomile Extract (Apigenin)",
+      "inci_name": "",
+      "cas": "84082-60-0",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "1%/2% apigenin; 4:1",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "1%/2% apigenin; 4:1"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 674,
+      "slug": "ginkgo-biloba-extract",
+      "name": "Ginkgo Biloba Extract",
+      "inci_name": "",
+      "cas": "90045-36-6",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "24% flavone glycosides / 6% terpene lactones",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "24% flavone glycosides / 6% terpene lactones"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 675,
+      "slug": "echinacea-purpurea-extract",
+      "name": "Echinacea Purpurea Extract",
+      "inci_name": "",
+      "cas": "90028-20-9",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "4% polyphenols; 4:1",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "4% polyphenols; 4:1"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 676,
+      "slug": "aloe-vera-extract-acemannan",
+      "name": "Aloe Vera Extract (Acemannan)",
+      "inci_name": "",
+      "cas": "85507-69-3",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "200:1 powder; 10% acemannan",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "200:1 powder; 10% acemannan"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 677,
+      "slug": "bilberry-extract-anthocyanosides",
+      "name": "Bilberry Extract (Anthocyanosides)",
+      "inci_name": "",
+      "cas": "84082-34-8",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "25% anthocyanosides; 36% on request",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "25% anthocyanosides; 36% on request"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 678,
+      "slug": "cranberry-extract-proanthocyanidins",
+      "name": "Cranberry Extract (Proanthocyanidins)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "30%/50% PAC (DMAC)",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "30%/50% PAC (DMAC)"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 679,
+      "slug": "blackcurrant-extract-anthocyanins",
+      "name": "Blackcurrant Extract (Anthocyanins)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "10-25% anthocyanins; juice powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "10-25% anthocyanins; juice powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 680,
+      "slug": "acerola-extract-vitamin-c",
+      "name": "Acerola Extract (Vitamin C)",
+      "inci_name": "",
+      "cas": "50-81-7",
+      "group": "Botanical Extracts",
+      "category": "Botanical Extracts",
+      "grade": "17%/25% natural vitamin C",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "botanical extracts",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 2"
+      ],
+      "catalogue_grade_options": [
+        "17%/25% natural vitamin C"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Botanical Extracts"
+      ]
+    },
+    {
+      "id": 681,
+      "slug": "glycerin-vegetable",
+      "name": "Glycerin (Vegetable)",
+      "inci_name": "",
+      "cas": "56-81-5",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "99.5% USP/EP",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "99.5% USP/EP"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 682,
+      "slug": "propanediol",
+      "name": "Propanediol",
+      "inci_name": "",
+      "cas": "504-63-2",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "99%, corn derived",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "99%, corn derived"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 683,
+      "slug": "hydroxypropyl-tetrahydropyrantriol",
+      "name": "Hydroxypropyl Tetrahydropyrantriol",
+      "inci_name": "",
+      "cas": "439685-79-7",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "Cosmetic grade, high purity",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "Cosmetic grade, high purity"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 684,
+      "slug": "tocopherol-vitamin-e",
+      "name": "Tocopherol (Vitamin E)",
+      "inci_name": "",
+      "cas": "59-02-9",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥96% mixed tocopherols; acetate on request",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥96% mixed tocopherols; acetate on request"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 685,
+      "slug": "3-o-ethyl-ascorbic-acid",
+      "name": "3-O-Ethyl Ascorbic Acid",
+      "inci_name": "",
+      "cas": "86404-04-8",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥98%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 686,
+      "slug": "alpha-arbutin",
+      "name": "Alpha-Arbutin",
+      "inci_name": "",
+      "cas": "497-76-7",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥99%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 687,
+      "slug": "oligopeptide-68",
+      "name": "Oligopeptide-68",
+      "inci_name": "",
+      "cas": "1206525-47-4",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 688,
+      "slug": "alpha-bisabolol",
+      "name": "Alpha-Bisabolol",
+      "inci_name": "",
+      "cas": "515-69-5",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 689,
+      "slug": "panthenol-d",
+      "name": "Panthenol (D)",
+      "inci_name": "",
+      "cas": "81-13-0",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "75%/98%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "75%/98%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 690,
+      "slug": "allantoin",
+      "name": "Allantoin",
+      "inci_name": "",
+      "cas": "97-59-6",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥99%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 691,
+      "slug": "acetyl-octapeptide-3",
+      "name": "Acetyl Octapeptide-3",
+      "inci_name": "",
+      "cas": "868844-74-0",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥98% powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥98% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 692,
+      "slug": "palmitoyl-pentapeptide-4",
+      "name": "Palmitoyl Pentapeptide-4",
+      "inci_name": "",
+      "cas": "214047-00-4",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95% powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 693,
+      "slug": "palmitoyl-tripeptide-38",
+      "name": "Palmitoyl Tripeptide-38",
+      "inci_name": "",
+      "cas": "1447824-23-8",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95% powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 694,
+      "slug": "biotinoyl-tripeptide-1",
+      "name": "Biotinoyl Tripeptide-1",
+      "inci_name": "",
+      "cas": "299157-54-3",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95% powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 695,
+      "slug": "acetyl-tetrapeptide-3",
+      "name": "Acetyl Tetrapeptide-3",
+      "inci_name": "",
+      "cas": "827306-88-7",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95% powder",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 3"
+      ],
+      "catalogue_grade_options": [
+        "≥95% powder"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 696,
+      "slug": "pqq-disodium-salt",
+      "name": "PQQ Disodium Salt",
+      "inci_name": "",
+      "cas": "122628-50-6",
+      "group": "Nutrition Ingredients",
+      "category": "Nutrition Ingredients",
+      "grade": "≥99%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "nutrition ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
+    },
+    {
+      "id": 697,
+      "slug": "sialic-acid-nana",
+      "name": "Sialic Acid (NANA)",
+      "inci_name": "",
+      "cas": "131-48-6",
+      "group": "Nutrition Ingredients",
+      "category": "Nutrition Ingredients",
+      "grade": "≥98%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "nutrition ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
+    },
+    {
+      "id": 698,
+      "slug": "vitamin-d3-cholecalciferol",
+      "name": "Vitamin D3 (Cholecalciferol)",
+      "inci_name": "",
+      "cas": "67-97-0",
+      "group": "Vitamins",
+      "category": "Vitamins",
+      "grade": "100,000 IU/g and 1,000,000 IU/g",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "vitamins",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "100,000 IU/g and 1,000,000 IU/g"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Vitamins"
+      ]
+    },
+    {
+      "id": 699,
+      "slug": "vitamin-e-dl-alpha-tocopheryl-acetate",
+      "name": "Vitamin E (dl-alpha-Tocopheryl Acetate)",
+      "inci_name": "",
+      "cas": "7695-91-2",
+      "group": "Vitamins",
+      "category": "Vitamins",
+      "grade": "50%/98%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "vitamins",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "50%/98%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Vitamins"
+      ]
+    },
+    {
+      "id": 700,
+      "slug": "calcium-carbonate",
+      "name": "Calcium Carbonate",
+      "inci_name": "",
+      "cas": "471-34-1",
+      "group": "Minerals",
+      "category": "Minerals",
+      "grade": "FCC, 40% calcium",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "minerals",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "FCC, 40% calcium"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Minerals"
+      ]
+    },
+    {
+      "id": 701,
+      "slug": "inulin-fos",
+      "name": "Inulin (FOS)",
+      "inci_name": "",
+      "cas": "9005-80-5",
+      "group": "Nutrition Ingredients",
+      "category": "Nutrition Ingredients",
+      "grade": "90%/95% inulin, chicory derived",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "nutrition ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 4"
+      ],
+      "catalogue_grade_options": [
+        "90%/95% inulin, chicory derived"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
+    },
+    {
+      "id": 702,
+      "slug": "glucosamine-sulfate-2kcl",
+      "name": "Glucosamine Sulfate (2KCl)",
+      "inci_name": "",
+      "cas": "29031-19-4",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥99%",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 703,
+      "slug": "msm-dimethyl-sulfone",
+      "name": "MSM (Dimethyl Sulfone)",
+      "inci_name": "",
+      "cas": "67-71-0",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥99.5%",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥99.5%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 704,
+      "slug": "hyaluronic-acid-pet-grade",
+      "name": "Hyaluronic Acid (Pet Grade)",
+      "inci_name": "",
+      "cas": "9004-61-9",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥95%, low molecular weight",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥95%, low molecular weight"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 705,
+      "slug": "green-lipped-mussel-powder",
+      "name": "Green-lipped Mussel Powder",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥3% omega-3, spray-dried",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥3% omega-3, spray-dried"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 706,
+      "slug": "omega-3-fish-oil-epa-dha",
+      "name": "Omega-3 Fish Oil (EPA/DHA)",
+      "inci_name": "",
+      "cas": "10417-94-4",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "18/12 to 33/22 concentrates; TG or EE",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "18/12 to 33/22 concentrates; TG or EE"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 707,
+      "slug": "biotin",
+      "name": "Biotin",
+      "inci_name": "",
+      "cas": "58-85-5",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥98%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 708,
+      "slug": "zinc-proteinate",
+      "name": "Zinc Proteinate",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "15% zinc, chelated",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "15% zinc, chelated"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 709,
+      "slug": "vitamin-e-pet-grade",
+      "name": "Vitamin E (Pet Grade)",
+      "inci_name": "",
+      "cas": "59-02-9",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "50% feed grade",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "50% feed grade"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 710,
+      "slug": "inulin-chicory",
+      "name": "Inulin (Chicory)",
+      "inci_name": "",
+      "cas": "9005-80-5",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "90%/95%",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "90%/95%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 711,
+      "slug": "brewer-s-yeast",
+      "name": "Brewer's Yeast",
+      "inci_name": "",
+      "cas": "68876-77-7",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "Dried, ≥45% protein",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "Dried, ≥45% protein"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 712,
+      "slug": "bacillus-subtilis-probiotic",
+      "name": "Bacillus subtilis (Probiotic)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥1×10^10 CFU/g, spore form",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥1×10^10 CFU/g, spore form"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 713,
+      "slug": "saccharomyces-cerevisiae-inactivated",
+      "name": "Saccharomyces cerevisiae (Inactivated)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "Cell wall fraction, MOS ≥20%",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "Cell wall fraction, MOS ≥20%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 714,
+      "slug": "yucca-schidigera-extract",
+      "name": "Yucca Schidigera Extract",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "10%/30% sarsaponin",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "10%/30% sarsaponin"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 715,
+      "slug": "l-theanine-pet-grade",
+      "name": "L-Theanine (Pet Grade)",
+      "inci_name": "",
+      "cas": "3081-61-6",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥98%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥98%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 716,
+      "slug": "taurine-pet-grade",
+      "name": "Taurine (Pet Grade)",
+      "inci_name": "",
+      "cas": "107-35-7",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥99%",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥99%"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 717,
+      "slug": "hydrolysed-fish-protein",
+      "name": "Hydrolysed Fish Protein",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥80% protein, low molecular weight",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥80% protein, low molecular weight"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 718,
+      "slug": "spray-dried-plasma-porcine",
+      "name": "Spray-dried Plasma (Porcine)",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥70% protein",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥70% protein"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 719,
+      "slug": "eggshell-membrane-powder",
+      "name": "Eggshell Membrane Powder",
+      "inci_name": "",
+      "cas": "",
+      "group": "Feed Ingredients",
+      "category": "Feed Ingredients",
+      "grade": "≥90% protein, native collagen blend",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "feed ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 5"
+      ],
+      "catalogue_grade_options": [
+        "≥90% protein, native collagen blend"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Feed Ingredients"
+      ]
+    },
+    {
+      "id": 720,
+      "slug": "ectoine-fermentation",
+      "name": "Ectoine (Fermentation)",
+      "inci_name": "",
+      "cas": "96702-03-3",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥98%, fermentation (Halomonas)",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, fermentation (Halomonas)"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 721,
+      "slug": "n-acetyl-glucosamine-fermentation",
+      "name": "N-Acetyl Glucosamine (Fermentation)",
+      "inci_name": "",
+      "cas": "7512-17-6",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥98%, fermentation",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, fermentation"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 722,
+      "slug": "nmn-beta-nicotinamide-mononucleotide",
+      "name": "NMN (Beta-Nicotinamide Mononucleotide)",
+      "inci_name": "",
+      "cas": "1094-61-7",
+      "group": "Nutrition Ingredients",
+      "category": "Nutrition Ingredients",
+      "grade": "≥98%, enzymatic route",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "nutrition ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥98%, enzymatic route"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Nutrition Ingredients"
+      ]
+    },
+    {
+      "id": 723,
+      "slug": "recombinant-human-collagen-type-i",
+      "name": "Recombinant Human Collagen Type I",
+      "inci_name": "",
+      "cas": "9064-67-9",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "Cosmetic/medical grade, ≥95%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "Cosmetic/medical grade, ≥95%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 724,
+      "slug": "recombinant-human-collagen-type-iii",
+      "name": "Recombinant Human Collagen Type III",
+      "inci_name": "",
+      "cas": "9007-34-5",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "Cosmetic grade, ≥95%",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "Cosmetic grade, ≥95%"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 725,
+      "slug": "recombinant-humanised-lysozyme",
+      "name": "Recombinant Humanised Lysozyme",
+      "inci_name": "",
+      "cas": "",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95%, cosmetic grade",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥95%, cosmetic grade"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 726,
+      "slug": "recombinant-superoxide-dismutase-sod",
+      "name": "Recombinant Superoxide Dismutase (SOD)",
+      "inci_name": "",
+      "cas": "9054-89-1",
+      "group": "Cosmetic Ingredients",
+      "category": "Cosmetic Ingredients",
+      "grade": "≥95%, cosmetic grade",
+      "purity": "",
+      "packages": "1 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "cosmetic ingredients",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "≥95%, cosmetic grade"
+      ],
+      "catalogue_moq_options": [
+        "1 kg"
+      ],
+      "applications": [
+        "Cosmetic Ingredients"
+      ]
+    },
+    {
+      "id": 727,
+      "slug": "pha-polyhydroxyalkanoate-raw-material",
+      "name": "PHA (Polyhydroxyalkanoate) Raw Material",
+      "inci_name": "",
+      "cas": "",
+      "group": "Bio-Based Materials",
+      "category": "Bio-Based Materials",
+      "grade": "Injection and extrusion grades, pellet form",
+      "purity": "",
+      "packages": "25 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "bio-based materials",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "Injection and extrusion grades, pellet form"
+      ],
+      "catalogue_moq_options": [
+        "25 kg"
+      ],
+      "applications": [
+        "Bio-Based Materials"
+      ]
+    },
+    {
+      "id": 728,
+      "slug": "bacterial-cellulose",
+      "name": "Bacterial Cellulose",
+      "inci_name": "",
+      "cas": "",
+      "group": "Bio-Based Materials",
+      "category": "Bio-Based Materials",
+      "grade": "Wet sheet and dried sheet",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "bio-based materials",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "Wet sheet and dried sheet"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Bio-Based Materials"
+      ]
+    },
+    {
+      "id": 729,
+      "slug": "beta-1-3-glucan-fermentation",
+      "name": "Beta-1,3-Glucan (Fermentation)",
+      "inci_name": "",
+      "cas": "9051-97-2",
+      "group": "Bio-Based Materials",
+      "category": "Bio-Based Materials",
+      "grade": "70%/80%",
+      "purity": "",
+      "packages": "5 kg",
+      "certificates": [],
+      "appearance_type": "",
+      "app_scenario": "bio-based materials",
+      "shelf_life": "",
+      "source": "Alvokor Product Catalogue 2027",
+      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "catalogue_volumes": [
+        "Volume 6"
+      ],
+      "catalogue_grade_options": [
+        "70%/80%"
+      ],
+      "catalogue_moq_options": [
+        "5 kg"
+      ],
+      "applications": [
+        "Bio-Based Materials"
+      ]
     }
   ]
 }
