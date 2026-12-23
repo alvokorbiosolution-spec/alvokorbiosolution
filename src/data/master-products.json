@@ -1,7 +1,7 @@
 {
-  "total": 729,
+  "total": 728,
   "categories": {
-    "Cosmetic Ingredients": 57,
+    "Cosmetic Ingredients": 56,
     "Food Ingredients": 393,
     "Food Enzymes": 24,
     "Nutrition Ingredients": 83,
@@ -19,7 +19,7 @@
     {
       "id": 1,
       "slug": "squalene-omnipure",
-      "name": "Squalene (OmniPure™)",
+      "name": "Squalene",
       "inci_name": "Squalene",
       "cas": "111-02-4",
       "group": "Cosmetic Raw Material",
@@ -53,7 +53,7 @@
     {
       "id": 2,
       "slug": "squalane-omnipure",
-      "name": "Squalane (OmniPure™)",
+      "name": "Squalane",
       "inci_name": "Squalane",
       "cas": "111-01-3",
       "group": "Cosmetic Raw Material",
@@ -395,7 +395,7 @@
     {
       "id": 14,
       "slug": "trans-resveratrol-vdk-trans-res",
-      "name": "Trans-Resveratrol (VDK®-Trans RES)",
+      "name": "Trans-Resveratrol",
       "inci_name": "Trans-Resveratrol",
       "cas": "501-36-0",
       "group": "Nutritional Enhancer(c2111)",
@@ -430,7 +430,7 @@
     {
       "id": 15,
       "slug": "5-htp-vdk-htp",
-      "name": "5-HTP (VDK®-HTP)",
+      "name": "5-HTP",
       "inci_name": "5-HTP",
       "cas": "56-69-9",
       "group": "Nutritional Enhancer(c2111)",
@@ -465,7 +465,7 @@
     {
       "id": 16,
       "slug": "melatonin-vdk-mlt",
-      "name": "Melatonin (VDK®-MLT)",
+      "name": "Melatonin",
       "inci_name": "Melatonin",
       "cas": "73-31-4",
       "group": "Nutritional Enhancer(c2111)",
@@ -499,7 +499,7 @@
     {
       "id": 17,
       "slug": "astaxanthin-vdk-asta",
-      "name": "Astaxanthin (VDK®-ASTA)",
+      "name": "Astaxanthin",
       "inci_name": "Astaxanthin",
       "cas": "472-61-7",
       "group": "Natural Pigment(c2411)",
@@ -533,7 +533,7 @@
     {
       "id": 18,
       "slug": "carotene-vdk-carotene",
-      "name": "β-Carotene (VDK®-β-Carotene)",
+      "name": "β-Carotene",
       "inci_name": "β-Carotene",
       "cas": "7235-40-7",
       "group": "Natural Pigment(c2411)",
@@ -650,7 +650,7 @@
       "app_scenario": "food",
       "shelf_life": "24 months",
       "source": "Alvokor focused ingredient catalogue",
-      "data_status": "Purity to confirm",
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
       "catalogue_volumes": [
         "Volume 3"
       ],
@@ -662,7 +662,8 @@
       ],
       "applications": [
         "Cosmetic Ingredients"
-      ]
+      ],
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 23,
@@ -868,7 +869,7 @@
     {
       "id": 29,
       "slug": "acetyl-hexapeptide-8-zpcwrinklend008s",
-      "name": "Acetyl Hexapeptide-8 (ZPC®Wrinklend008S)",
+      "name": "Acetyl Hexapeptide-8 (ZPCWrinklend008S)",
       "inci_name": "Acetyl Hexapeptide-8",
       "cas": "616204-22-9",
       "group": "Cosmetic Raw Material",
@@ -902,7 +903,7 @@
     {
       "id": 30,
       "slug": "mellitin-zpcwrinklend018s",
-      "name": "Mellitin (ZPC®Wrinklend018S)",
+      "name": "Mellitin (ZPCWrinklend018S)",
       "inci_name": "Mellitin",
       "cas": "20449-79-0",
       "group": "Cosmetic Raw Material",
@@ -1456,7 +1457,7 @@
     {
       "id": 52,
       "slug": "xanthan-gum-ziboxan",
-      "name": "Xanthan Gum (Ziboxan®)",
+      "name": "Xanthan Gum (Ziboxan)",
       "inci_name": "Xanthan Gum",
       "cas": "11138-66-2",
       "group": "Food Additive(c2111)",
@@ -1639,7 +1640,7 @@
     {
       "id": 60,
       "slug": "ceramide-50-ceramicro-np",
-      "name": "Ceramide 50 (CeraMicro™ NP)",
+      "name": "Ceramide 50 (CeraMicro NP)",
       "inci_name": "Ceramide 50",
       "cas": "100403-19-8",
       "group": "Cosmetic Raw Material",
@@ -5885,7 +5886,8 @@
       "app_scenario": "food",
       "shelf_life": "",
       "source": "Legacy comprehensive ingredient catalogue",
-      "data_status": "CAS / assay / documents to confirm"
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 260,
@@ -14812,36 +14814,6 @@
       ]
     },
     {
-      "id": 683,
-      "slug": "hydroxypropyl-tetrahydropyrantriol",
-      "name": "Hydroxypropyl Tetrahydropyrantriol",
-      "inci_name": "",
-      "cas": "439685-79-7",
-      "group": "Cosmetic Ingredients",
-      "category": "Cosmetic Ingredients",
-      "grade": "Cosmetic grade, high purity",
-      "purity": "",
-      "packages": "1 kg",
-      "certificates": [],
-      "appearance_type": "",
-      "app_scenario": "cosmetic ingredients",
-      "shelf_life": "",
-      "source": "Alvokor Product Catalogue 2027",
-      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
-      "catalogue_volumes": [
-        "Volume 3"
-      ],
-      "catalogue_grade_options": [
-        "Cosmetic grade, high purity"
-      ],
-      "catalogue_moq_options": [
-        "1 kg"
-      ],
-      "applications": [
-        "Cosmetic Ingredients"
-      ]
-    },
-    {
       "id": 684,
       "slug": "tocopherol-vitamin-e",
       "name": "Tocopherol (Vitamin E)",
@@ -14977,7 +14949,7 @@
       "app_scenario": "cosmetic ingredients",
       "shelf_life": "",
       "source": "Alvokor Product Catalogue 2027",
-      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
       "catalogue_volumes": [
         "Volume 3"
       ],
@@ -14989,7 +14961,8 @@
       ],
       "applications": [
         "Cosmetic Ingredients"
-      ]
+      ],
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 689,
@@ -15937,7 +15910,7 @@
       "app_scenario": "cosmetic ingredients",
       "shelf_life": "",
       "source": "Alvokor Product Catalogue 2027",
-      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
       "catalogue_volumes": [
         "Volume 6"
       ],
@@ -15949,7 +15922,8 @@
       ],
       "applications": [
         "Cosmetic Ingredients"
-      ]
+      ],
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 721,
@@ -15967,7 +15941,7 @@
       "app_scenario": "cosmetic ingredients",
       "shelf_life": "",
       "source": "Alvokor Product Catalogue 2027",
-      "data_status": "Catalogue listing; current supplier documents, grade, regulatory status and availability to confirm",
+      "data_status": "Internal catalogue entry; not for public promotion until review is complete",
       "catalogue_volumes": [
         "Volume 6"
       ],
@@ -15979,7 +15953,8 @@
       ],
       "applications": [
         "Cosmetic Ingredients"
-      ]
+      ],
+      "publication_status": "Hold for IP / claims review"
     },
     {
       "id": 722,
