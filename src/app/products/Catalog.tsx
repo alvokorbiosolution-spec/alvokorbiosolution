@@ -39,7 +39,7 @@ export default function Catalog({ products }: { products: PublicProduct[] }) {
   const reset = () => { setQuery(''); setCategory('All categories'); setGrade('All grades'); setPage(1); };
 
   return (
-    <main className="min-h-screen bg-[#F7F8F6] pt-20">
+    <main className="min-h-screen bg-[#F7F8F6]">
       <section className="border-b border-[#D9D9D9] bg-white">
         <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#6E8956]">Alvokor · Ingredient sourcing</p>
