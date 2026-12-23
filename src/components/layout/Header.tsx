@@ -11,6 +11,7 @@ const navigation = [
   { name: 'Ingredients', href: '/products' },
   { name: 'Natural Colors', href: '/natural-colors' },
   { name: 'Solutions', href: '/solutions' },
+  { name: 'Formulation Support', href: '/formulation-support' },
   { name: 'Insights', href: '/blog' },
 ];
 
