@@ -9,7 +9,7 @@ Internal review edition, reconciled from two existing ingredient datasets. Listi
 - Duplicate product names reconciled: 30 (24 cross-catalogue matches plus 3 repeated names in each source)
 - Explicitly excluded from public promotion: Pro-Xylane, Tirzepatide
 - Master ingredient records: 644
-- Separate UltiWell / UltiGlow formula-name records: 114 (not mixed into ingredient raw materials)
+- Separate UltiWell / UltiGlow formula-name records: 114 (57 each; see `ALVOKOR_BRAND_FORMULA_CATALOGUE_REVIEW.md`, not mixed into ingredient raw materials)
 
 ## Category summary
 
