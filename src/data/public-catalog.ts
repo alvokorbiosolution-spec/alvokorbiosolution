@@ -1,17 +1,33 @@
-import source from './enviko-products-91.json';
+import source from './master-products.json';
 
-// A few supplier records place physical forms in the documentation column.
-// Keep the import unchanged and omit these values from all document lists.
-const catalog = {
-  products: source.products.map(p => ({
-    id: p.id, name: p.name, slug: p.slug, cas: p.cas, inci_name: p.inci_name,
-    group: p.group, grade: p.grade, purity: p.purity, packages: p.packages,
-    app_scenario: p.app_scenario, shelf_life: p.shelf_life,
-    appearance_type: p.appearance_type.includes('/')
-      ? p.certificates.find(label=>/^(powder|liquid)$/i.test(label.trim())) || ''
-      : p.appearance_type,
-    certificates: p.certificates.filter(label => !/^(powder|liquid)$/i.test(label.trim())),
-  })),
+export type PublicProduct = {
+  id: number;
+  slug: string;
+  name: string;
+  inci_name?: string;
+  cas?: string;
+  group: string;
+  category: string;
+  grade?: string;
+  purity?: string;
+  packages?: string;
+  certificates?: string[];
+  appearance_type?: string;
+  app_scenario?: string;
+  shelf_life?: string;
+  source?: string;
+  data_status?: string;
+  catalogue_volumes?: string[];
+  catalogue_grade_options?: string[];
+  catalogue_moq_options?: string[];
+  applications?: string[];
+  publication_status?: string;
 };
-export type PublicProduct = typeof catalog.products[number];
+
+export type AlvokorProduct = PublicProduct;
+
+const catalog = {
+  products: source.products.filter((product) => product.publication_status !== 'Hold for IP / claims review') as PublicProduct[],
+};
+
 export default catalog;

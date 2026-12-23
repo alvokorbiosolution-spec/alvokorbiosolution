@@ -1,0 +1,246 @@
+{
+  "source": "Alvokor Product Catalogue 2027 · Volume 7",
+  "note": "These are B2B raw-material packages and technical services, not finished consumer products. Composition, market eligibility, claims, price, MOQ and availability must be confirmed for each project.",
+  "packages": [
+    {
+      "name": "Hydration & Barrier Serum Base",
+      "type": "Skin care formulation package",
+      "actives": [
+        "Multi-molecular-weight sodium hyaluronate",
+        "N-acetyl glucosamine",
+        "Ectoine",
+        "Panthenol"
+      ],
+      "format": "Aqueous serum",
+      "support": [
+        "Starting formula",
+        "Processing note",
+        "Stability guidance"
+      ],
+      "status": "Discuss batch size and market requirements"
+    },
+    {
+      "name": "Brightening Complex",
+      "type": "Skin care formulation package",
+      "actives": [
+        "Alpha-arbutin",
+        "Nonapeptide-1",
+        "3-O-ethyl ascorbic acid",
+        "Niacinamide"
+      ],
+      "format": "Serum",
+      "support": [
+        "Starting formula",
+        "pH guidance",
+        "Stability guidance"
+      ],
+      "status": "Claims and regulatory review required"
+    },
+    {
+      "name": "Sensitive Skin Repair Gel",
+      "type": "Skin care formulation package",
+      "actives": [
+        "Ectoine",
+        "Alpha-bisabolol",
+        "Allantoin",
+        "Recombinant humanised lysozyme"
+      ],
+      "format": "Gel or light emulsion",
+      "support": [
+        "Formulation note",
+        "Irritation-test summary on request"
+      ],
+      "status": "Confirm ingredient suitability and documents"
+    },
+    {
+      "name": "Squalane Barrier Oil",
+      "type": "Skin care formulation package",
+      "actives": [
+        "Sugarcane-derived squalane",
+        "Tocopherol",
+        "Bisabolol"
+      ],
+      "format": "Anhydrous oil or oil-serum",
+      "support": [
+        "Blend ratio",
+        "Oxidation-control note"
+      ],
+      "status": "Confirm origin and batch documents"
+    },
+    {
+      "name": "Anti-Hair Loss Scalp Complex",
+      "type": "Hair and scalp formulation package",
+      "actives": [
+        "Biotinoyl tripeptide-1",
+        "Acetyl tetrapeptide-3",
+        "Caffeine",
+        "Zinc proteinate"
+      ],
+      "format": "Leave-on tonic or shampoo additive",
+      "support": [
+        "Starting formula",
+        "Dosage table",
+        "Vehicle recommendation"
+      ],
+      "status": "Confirm cosmetic compliance, claim substantiation and destination-market requirements"
+    },
+    {
+      "name": "Scalp Soothing Complex",
+      "type": "Hair and scalp formulation package",
+      "actives": [
+        "Ectoine",
+        "Bisabolol",
+        "Panthenol",
+        "Allantoin"
+      ],
+      "format": "Tonic or rinse-off additive",
+      "support": [
+        "Formulation note",
+        "pH guidance"
+      ],
+      "status": "Discuss target vehicle and application"
+    },
+    {
+      "name": "Oral Beauty Blend",
+      "type": "Oral beauty and nutrition blend",
+      "actives": [
+        "Sodium hyaluronate",
+        "N-acetyl glucosamine",
+        "Natural astaxanthin",
+        "Vitamin C"
+      ],
+      "format": "Powder or capsule fill",
+      "support": [
+        "Actives table per gram",
+        "Premix homogeneity note"
+      ],
+      "status": "Market and claims review required"
+    },
+    {
+      "name": "Sleep & Calm Blend",
+      "type": "Nutrition blend",
+      "actives": [
+        "GABA",
+        "L-theanine",
+        "5-HTP",
+        "Magnesium citrate"
+      ],
+      "format": "Powder stick or capsule",
+      "support": [
+        "Actives table",
+        "Flavour-compatibility note"
+      ],
+      "status": "Ingredient and destination-market eligibility must be confirmed"
+    },
+    {
+      "name": "Daily Antioxidant Blend",
+      "type": "Nutrition blend",
+      "actives": [
+        "Trans-resveratrol",
+        "Ergothioneine",
+        "Vitamin E",
+        "Selenium yeast"
+      ],
+      "format": "Capsule fill",
+      "support": [
+        "Actives table",
+        "Stability and shelf-life note"
+      ],
+      "status": "Confirm formulation and claims"
+    },
+    {
+      "name": "Joint & Mobility Premix",
+      "type": "Pet supplement premix",
+      "actives": [
+        "Glucosamine HCl",
+        "Chondroitin sulfate",
+        "MSM",
+        "Hyaluronic acid"
+      ],
+      "format": "Powder for tablet or direct dosing",
+      "support": [
+        "Blend to customer formula",
+        "Traceability record",
+        "Palatability trial sample"
+      ],
+      "status": "Premix format and 25 kg sealed unit stated in source catalogue"
+    },
+    {
+      "name": "Skin & Coat Premix",
+      "type": "Pet supplement premix",
+      "actives": [
+        "Omega-3 concentrate",
+        "Biotin",
+        "Zinc proteinate",
+        "Astaxanthin"
+      ],
+      "format": "Powder or softgel fill",
+      "support": [
+        "Oxidation-control note",
+        "Blend to customer formula"
+      ],
+      "status": "Confirm target species and feed regulations"
+    },
+    {
+      "name": "Gut Health Premix",
+      "type": "Pet supplement premix",
+      "actives": [
+        "Inulin",
+        "Beta-glucan",
+        "Inactivated yeast",
+        "Bacillus subtilis"
+      ],
+      "format": "Powder for top-dressing or extrusion",
+      "support": [
+        "CFU end-of-shelf-life statement",
+        "Extrusion temperature note"
+      ],
+      "status": "Strain identity, viability and feed compliance to confirm"
+    },
+    {
+      "name": "Colour Matching",
+      "type": "Technical service",
+      "actives": [],
+      "format": "Match a natural colour blend to a customer-supplied physical standard",
+      "support": [
+        "Matched sample",
+        "Dosage guidance",
+        "Stability note"
+      ],
+      "status": "Indicative lead time in source catalogue: 10–15 working days"
+    },
+    {
+      "name": "Stability Screening",
+      "type": "Technical service",
+      "actives": [],
+      "format": "Light, heat and pH screening of a proposed colour or active system",
+      "support": [
+        "Short screening report",
+        "Recommended storage"
+      ],
+      "status": "Indicative lead time in source catalogue: 15–20 working days"
+    },
+    {
+      "name": "Premix Development",
+      "type": "Technical service",
+      "actives": [],
+      "format": "Blend design for a defined actives table",
+      "support": [
+        "Trial batch",
+        "Homogeneity data",
+        "Scale-up note"
+      ],
+      "status": "Indicative lead time in source catalogue: 15–20 working days"
+    },
+    {
+      "name": "Documentation Pack",
+      "type": "Technical service",
+      "actives": [],
+      "format": "COA, TDS, SDS/MSDS, origin, allergen and GMO statements as applicable",
+      "support": [
+        "Shipment-specific document set"
+      ],
+      "status": "Document availability depends on product and supplier"
+    }
+  ]
+}
