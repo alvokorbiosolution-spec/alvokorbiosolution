@@ -1,291 +1,59 @@
-import MarketLinks from '@/components/MarketLinks';
-import PigmentPhoto, { pigmentPhoto } from '@/components/PigmentPhoto';
-import InquiryForm from '../../InquiryForm';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { 
-  ArrowLeft,
-  Beaker,
-  MessageCircle,
-  CheckCircle,
-  ShieldCheck,
-  Truck,
-  HelpCircle,
-  FileText,
-} from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
+import MarketLinks from '@/components/MarketLinks';
+import InquiryForm from '../../InquiryForm';
+import catalog from '@/data/public-catalog';
 
-// Import standardized templates
-import {
-  seoTitleTemplate,
-  applicationScenarios,
-  documentDownloadText,
-  samplePolicy,
-  faqItems,
-  ctaButtons,
-  categoryToScenario,
-  AlvokorProduct,
-} from '@/data/standard-templates';
-
-// Import product data
-import productDataJson from '@/data/public-catalog';
-
-export default async function StandardProductPage({ params }: { params: Promise<{slug: string}> }) {
+export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = (productDataJson.products as AlvokorProduct[]).find(p => p.slug === slug || encodeURIComponent(p.slug) === slug);
+  const product = catalog.products.find((item) => item.slug === slug);
   if (!product) notFound();
 
-  if (pigmentPhoto(product.cas)) {
-    const variants = productDataJson.products.filter(p => p.cas === product.cas && p.slug !== product.slug);
-    return <article className="mx-auto max-w-5xl px-5 py-12">
-      <MarketLinks slug={product.slug}/>
-      <Link href="/natural-colors" className="text-emerald-800 underline">← Natural colors</Link>
-      <div className="mt-6 grid md:grid-cols-2 rounded-3xl overflow-hidden bg-[#f6f8ec]">
-        <figure className="relative">
-          <PigmentPhoto cas={product.cas} name={product.name} large/>
-          <figcaption className="absolute bottom-0 w-full bg-[#06452b] text-white px-5 py-3 text-sm border-t-4 border-lime-400">
-            Illustrative image · Confirm shade with a batch sample
-          </figcaption>
-        </figure>
-        <section className="p-6 md:p-10">
-          <p className="uppercase tracking-widest text-sm text-emerald-800">Ingredient spotlight</p>
-          <h1 className="my-5 text-3xl font-bold text-[#06452b]">{product.name}</h1>
-          <dl>{[['CAS',product.cas],['Grade',product.grade],['Listed purity',product.purity],['Form',product.appearance_type],['Packaging',product.packages]].map(([key,value])=>
-            <div className="flex justify-between gap-3 border-t border-[#d1dbca] py-3" key={key}><dt>{key}</dt><dd className="font-semibold">{value}</dd></div>)}</dl>
-          <p className="my-5 text-sm">Confirm origin, assay basis, permitted uses and market requirements against current documents.</p>
-          {variants.map(v=><Link className="block underline text-emerald-800 mb-4" href={'/products/'+v.slug} key={v.id}>Compare {v.name}</Link>)}
-          <Button asChild className="bg-emerald-900"><a href="#sample">Request a sample</a></Button>
-        </section>
+  const specs = [
+    ['CAS number', product.cas],
+    ['INCI name', product.inci_name],
+    ['Grade', product.grade],
+    ['Purity / assay', product.purity],
+    ['Appearance', product.appearance_type],
+    ['Packaging', product.packages],
+    ['Shelf life', product.shelf_life],
+  ].filter(([, value]) => Boolean(value));
+
+  return <main className="bg-[#F7F8F6]">
+    <section className="border-b border-[#E2E6DE] bg-white">
+      <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
+        <MarketLinks slug={product.slug} />
+        <Link href="/products" className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#718B58]"><ArrowLeft className="h-4 w-4" /> Back to ingredient catalogue</Link>
+        <div className="mt-8 max-w-4xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#718B58]">{product.category} · {product.group}</p>
+          <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#333333] md:text-5xl">{product.name}</h1>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#777777]">Review the catalogue information below and share your target application, destination market and quantity so we can confirm the relevant grade and current supporting documents.</p>
+        </div>
       </div>
-      <section id="sample" className="scroll-mt-20 max-w-2xl mx-auto py-10">
-        <h2 className="mb-4 text-2xl font-semibold">Samples &amp; specifications</h2>
-        <InquiryForm product={product.name} className="grid gap-3">
-          <label>Company<input className="mt-1 border rounded-lg p-3 w-full" name="company" required /></label>
-          <label>Email<input type="email" className="mt-1 border rounded-lg p-3 w-full" name="email" required /></label>
-          <label>Requirements<textarea className="mt-1 border rounded-lg p-3 w-full" name="message" placeholder="Destination, application, quantity and requested documents"/></label>
-          <Button type="submit">Prepare sample request</Button>
+    </section>
+    <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.2fr_.8fr] md:px-8 md:py-14">
+      <div className="space-y-7">
+        <section className="overflow-hidden rounded-lg border border-[#E0E4DC] bg-white">
+          <div className="border-b border-[#E8EBE5] px-6 py-5"><h2 className="text-lg font-semibold text-[#333333]">Product information</h2><p className="mt-1 text-xs text-[#8A8F84]">Catalogue fields retained from available source records</p></div>
+          <dl className="grid gap-px bg-[#E8EBE5] sm:grid-cols-2">{specs.map(([label, value]) => <div key={label} className="bg-white px-6 py-4"><dt className="text-xs text-[#92978D]">{label}</dt><dd className="mt-1 text-sm font-medium text-[#3F443D]">{value}</dd></div>)}</dl>
+        </section>
+        {product.certificates?.length > 0 && <section className="rounded-lg border border-[#E0E4DC] bg-white p-6"><h2 className="text-lg font-semibold text-[#333333]">Documents listed in source record</h2><p className="mt-2 text-xs leading-6 text-[#8A8F84]">These are document labels recorded in the catalogue, not a confirmation of current validity or applicability to your market.</p><div className="mt-4 flex flex-wrap gap-2">{product.certificates.map((item) => <span key={item} className="inline-flex items-center gap-2 rounded-sm bg-[#EEF3E8] px-3 py-2 text-xs font-medium text-[#617B4A]"><FileText className="h-3.5 w-3.5" />{item}</span>)}</div></section>}
+        <section className="rounded-lg border border-[#E0E4DC] bg-white p-6"><h2 className="text-lg font-semibold text-[#333333]">Before qualification</h2><ul className="mt-4 space-y-3 text-sm leading-6 text-[#73786F]"><li>• Confirm the grade and assay against your purchase specification.</li><li>• Check permitted uses and import requirements in the destination country.</li><li>• Request the current batch COA and relevant technical documents.</li><li>• Confirm sample availability, MOQ, lead time and freight before ordering.</li></ul></section>
+      </div>
+      <aside id="sample" className="h-fit rounded-lg border border-[#DDE4D5] bg-white p-6 shadow-[0_8px_30px_rgba(35,50,30,0.04)] md:sticky md:top-24">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#718B58]">Product inquiry</p>
+        <h2 className="mt-3 text-2xl font-semibold text-[#333333]">Request specifications or a sample.</h2>
+        <p className="mt-3 text-sm leading-6 text-[#777777]">Please include your company, application, destination market and estimated quantity.</p>
+        <InquiryForm product={product.name} className="mt-6 grid gap-3">
+          <label className="grid gap-1 text-xs font-medium text-[#555B51]">Company name<input name="company" required className="h-11 rounded-md border border-[#D9D9D9] px-3 text-sm" /></label>
+          <label className="grid gap-1 text-xs font-medium text-[#555B51]">Business email<input type="email" name="email" required className="h-11 rounded-md border border-[#D9D9D9] px-3 text-sm" /></label>
+          <label className="grid gap-1 text-xs font-medium text-[#555B51]">WhatsApp / phone<input name="phone" className="h-11 rounded-md border border-[#D9D9D9] px-3 text-sm" /></label>
+          <label className="grid gap-1 text-xs font-medium text-[#555B51]">Requirements<textarea name="message" rows={4} placeholder="Application, destination, quantity, required documents..." className="rounded-md border border-[#D9D9D9] p-3 text-sm" /></label>
+          <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-[#A1BA80] px-5 py-3 text-sm font-semibold text-white hover:bg-[#879F68]">Prepare inquiry <ArrowUpRight className="h-4 w-4" /></button>
         </InquiryForm>
-      </section>
-    </article>;
-  }
-
-  // Generate SEO title
-  const seoTitle = seoTitleTemplate(product.name, product.grade, product.purity);
-  const scenario = categoryToScenario[product.group] || product.app_scenario;
-  const appContent = applicationScenarios[scenario as keyof typeof applicationScenarios] || applicationScenarios.general;
-  const appearanceDesc = product.appearance_type || 'Confirm with supplier';
-  const advantages = [
-    'Compare the batch assay with your required specification.',
-    'Confirm the documents required for your destination market.',
-    'Check stock and lead time for your order quantity.',
-  ];
-
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Block 1: SEO Hero Banner */}
-      <section className="bg-gradient-to-b from-green-50 to-white py-8 lg:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <MarketLinks slug={product.slug}/>
-          <Link href="/products" className="inline-flex items-center text-gray-600 hover:text-green-600 mb-6">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Products
-          </Link>
-
-          {/* Trust Bar */}
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
-            {product.certificates.slice(0, 4).map((cert, index) => (
-              <div key={index} className="flex items-center gap-1 px-3 py-1.5 bg-white rounded-full shadow-sm border">
-                <ShieldCheck className="w-4 h-4 text-green-600" />
-                <span className="text-sm font-medium text-gray-700">{cert} · verify availability</span>
-              </div>
-            ))}
-          </div>
-
-          {/* SEO Title */}
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-gray-900 text-center mb-4">
-            {seoTitle}
-          </h1>
-
-          {/* Key Benefits */}
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 rounded-lg text-sm">
-              <CheckCircle className="w-4 h-4" /> Check Import Requirements
-            </span>
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-sm">
-              <Truck className="w-4 h-4" /> Confirm Lead Time
-            </span>
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-50 text-orange-700 rounded-lg text-sm">
-              <Beaker className="w-4 h-4" /> Sample Inquiry
-            </span>
-          </div>
-
-          {/* Dual CTA */}
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
-            <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href="#sample">
-              <Beaker className="mr-2 h-5 w-5" />
-              {ctaButtons.requestSample.text}
-            </a></Button>
-            <Button asChild variant="outline" size="lg"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Block 2: Before You Order */}
-      <section className="py-8 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-6">Before You Order</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {advantages.map((adv, index) => (
-              <Card key={index} className="border-0 shadow-md">
-                <CardContent className="p-4 flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 mt-1" />
-                  <p className="text-gray-700">{adv}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Block 3: Standard Parameter Table */}
-      <section className="py-8 bg-gray-50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-6">Standard Parameters</h2>
-          <Card className="border-0 shadow-lg overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-green-600 text-white">
-                <tr>
-                  <th className="py-3 px-4 text-left">INCI Name</th>
-                  <th className="py-3 px-4 text-left">CAS No.</th>
-                  <th className="py-3 px-4 text-left">Purity</th>
-                  <th className="py-3 px-4 text-left">Appearance</th>
-                  <th className="py-3 px-4 text-left">Packing</th>
-                  <th className="py-3 px-4 text-left">Shelf Life</th>
-                  <th className="py-3 px-4 text-left">Grade</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="py-3 px-4 font-medium">{product.inci_name}</td>
-                  <td className="py-3 px-4">{product.cas}</td>
-                  <td className="py-3 px-4 text-green-700 font-medium">{product.purity}</td>
-                  <td className="py-3 px-4">{appearanceDesc}</td>
-                  <td className="py-3 px-4">{product.packages}</td>
-                  <td className="py-3 px-4">{product.shelf_life}</td>
-                  <td className="py-3 px-4 text-green-700">{product.grade}</td>
-                </tr>
-              </tbody>
-            </table>
-          </Card>
-        </div>
-      </section>
-
-      {/* Block 4: Application Scenario */}
-      <section className="py-8 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-6">{appContent.title}</h2>
-          <Card className="border-0 shadow-md">
-            <CardContent className="p-6">
-              <div className="prose prose-sm max-w-none text-gray-700">
-                {appContent.content.split('\n').map((line, i) => (
-                  <p key={i} className="mb-2">{line}</p>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Block 5: Document Download */}
-      <section className="py-8 bg-gray-50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-4">{documentDownloadText.title}</h2>
-          <p className="text-gray-600 mb-6">{documentDownloadText.content}</p>
-          <div className="grid md:grid-cols-4 gap-4 mb-6">
-            {['COA', 'TDS', 'MSDS', 'Certificate'].map((doc, index) => (
-              <Card key={index} className="border-0 shadow-md">
-                <CardContent className="p-4 text-center">
-                  <FileText className="w-8 h-8 mx-auto mb-2 text-green-600" />
-                  <p className="font-medium text-gray-900">{doc}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
-        </div>
-      </section>
-
-      {/* Block 6: Unified Sample Policy */}
-      <section className="py-8 bg-green-50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-medium text-gray-900 mb-4">{samplePolicy.title}</h2>
-              <div className="space-y-3 text-gray-700">
-                {samplePolicy.content.split('\n\n').map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-            </div>
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4" id="sample">Request a Sample</h3>
-              <InquiryForm product={product.name} className="space-y-3">
-                <input type="text" name="company" required aria-label="Company" placeholder="Company Name" className="w-full px-4 py-3 border rounded-lg" />
-                <input type="email" name="email" required aria-label="Email" placeholder="Email Address" className="w-full px-4 py-3 border rounded-lg" />
-                <input type="text" name="phone" aria-label="WhatsApp" placeholder="WhatsApp Number" className="w-full px-4 py-3 border rounded-lg" />
-                <Button className="w-full bg-green-600 hover:bg-green-700">
-                  <Beaker className="mr-2 h-5 w-5" />
-                  Prepare Sample Email
-                </Button>
-              </InquiryForm>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Block 7: FAQ + Dual CTA */}
-      <section className="py-8 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-medium text-gray-900 mb-6">Frequently Asked Questions</h2>
-          
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
-            {faqItems.map((faq, index) => (
-              <Card key={index} className="border-0 shadow-md">
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-2 mb-2">
-                    <HelpCircle className="w-5 h-5 text-green-600 mt-1" />
-                    <p className="font-medium text-gray-900">{faq.question}</p>
-                  </div>
-                  <p className="text-gray-600 ml-7">{faq.answer}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Final Dual CTA */}
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6">
-            <Button asChild size="lg" className="bg-green-600 hover:bg-green-700"><a href="#sample">
-              <Beaker className="mr-2 h-5 w-5" />
-              {ctaButtons.requestSample.text}
-            </a></Button>
-            <Button asChild variant="outline" size="lg"><a href={`mailto:info@alvokorbio.com?subject=Document%20request%3A%20${encodeURIComponent(product.name)}`}>Request Documents by Email</a></Button>
-          </div>
-
-          {/* WhatsApp CTA */}
-          <div className="text-center">
-            <a 
-              href={`https://wa.me/${ctaButtons.whatsapp.phoneNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 transition-all"
-            >
-              <MessageCircle className="w-5 h-5" />
-              {ctaButtons.whatsapp.text}
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+      </aside>
+    </section>
+    <section className="border-t border-[#E2E6DE] bg-white"><div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-9 md:flex-row md:items-center md:justify-between md:px-8"><div><h2 className="text-lg font-semibold text-[#333333]">Looking for another ingredient?</h2><p className="mt-1 text-sm text-[#777777]">Search the full Alvokor ingredient catalogue.</p></div><Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-[#637D4C]">Browse all ingredients <ArrowUpRight className="h-4 w-4" /></Link></div></section>
+  </main>;
 }
