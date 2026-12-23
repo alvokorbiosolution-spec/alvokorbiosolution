@@ -8,6 +8,7 @@ import type { PublicProduct } from '@/data/public-catalog';
 const PAGE_SIZE = 24;
 const categories = [
   'Natural Colors',
+  'Botanical Extracts',
   'Cosmetic Ingredients',
   'Food Ingredients',
   'Nutrition Ingredients',
@@ -16,6 +17,8 @@ const categories = [
   'Vitamins',
   'Food Enzymes',
   'Feed Ingredients',
+  'Minerals',
+  'Bio-Based Materials',
   'Pharmaceutical Ingredients',
 ];
 
@@ -27,6 +30,7 @@ export default function Catalog({ products }: { products: PublicProduct[] }) {
   const [grade, setGrade] = useState('All grades');
   const [page, setPage] = useState(1);
 
+  const categoryOptions = useMemo(() => ['All categories', ...Array.from(new Set(products.map((p) => p.category))).sort()], [products]);
   const grades = useMemo(() => ['All grades', ...Array.from(new Set(products.map((p) => p.grade).filter(Boolean))).sort()], [products]);
   const filtered = useMemo(() => products.filter((p) => {
     const q = query.trim().toLowerCase();
@@ -50,7 +54,7 @@ export default function Catalog({ products }: { products: PublicProduct[] }) {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="border-l-2 border-[#A1BA80] pl-4"><div className="text-3xl font-semibold text-[#333333]">{products.length}</div><div className="mt-1 text-xs text-[#777777]">Catalogue entries</div></div>
-              <div className="border-l-2 border-[#A1BA80] pl-4"><div className="text-3xl font-semibold text-[#333333]">{categories.length}</div><div className="mt-1 text-xs text-[#777777]">Application groups</div></div>
+              <div className="border-l-2 border-[#A1BA80] pl-4"><div className="text-3xl font-semibold text-[#333333]">{new Set(products.map((p) => p.category)).size}</div><div className="mt-1 text-xs text-[#777777]">Application groups</div></div>
               <div className="col-span-2 border-l-2 border-[#A1BA80] pl-4 sm:col-span-1"><div className="text-3xl font-semibold text-[#333333]">B2B</div><div className="mt-1 text-xs text-[#777777]">Sourcing support</div></div>
             </div>
           </div>
